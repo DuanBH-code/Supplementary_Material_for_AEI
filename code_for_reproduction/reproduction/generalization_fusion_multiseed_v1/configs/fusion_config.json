@@ -1,0 +1,48 @@
+{
+  "protocol_version": "generalization_v1",
+  "python": "3.12",
+  "training_seeds": [20261002, 20261003, 20261004, 20261005, 20261006],
+  "training": {
+    "requested_steps": 100352,
+    "n_envs": 4,
+    "n_steps": 256,
+    "batch_size": 256,
+    "n_epochs": 4,
+    "gamma": 0.998,
+    "gae_lambda": 0.95,
+    "ent_coef": 0.005,
+    "clip_range": 0.15,
+    "learning_rate_start": 0.0003,
+    "learning_rate_end": 0.00005,
+    "device": "cpu",
+    "building_padding": 48,
+    "unit_padding": 16,
+    "hidden": 48,
+    "prior_gain": 0.45,
+    "attention_gain": 0.12,
+    "bilinear_gain": 0.20
+  },
+  "deployment": {
+    "distance_delta": -2.0,
+    "demand_delta": 1.0,
+    "reservation_scale": 4.0,
+    "readiness_gain": 0.0,
+    "medical_gain": 0.0,
+    "neural_gain": 0.03,
+    "assignment": true
+  },
+  "evaluation": {
+    "test_seed_base": 1700000000,
+    "episodes_per_cell": 100,
+    "bootstrap_replicates": 10000,
+    "bootstrap_seed": 20261002,
+    "baseline_labels": ["H0", "H1"],
+    "policy_label": "FUSION"
+  },
+  "reproducibility": {
+    "same_test_seed_for_all_models": true,
+    "selection_is_frozen_before_test": true,
+    "training_seed_is_model_seed": true,
+    "scenario_seed_formula": "test_seed_base + cell_index * 1000 + episode_index"
+  }
+}

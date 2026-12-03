@@ -1,0 +1,17 @@
+variant,reference,paired_seeds,mean_delta_pp,ci95_low_pp,ci95_high_pp,positive_seed_count,negative_seed_count,zero_seed_count,positive_seed_fraction,exact_signflip_p,interval_excludes_zero,direction,holm_p_16_contrasts,holm_significant_0_05,leave_one_seed_out_min_pp,leave_one_seed_out_max_pp
+B1,B0,10,4.371,2.8049,6.1973,10,0,0,1,0.001953125,True,positive,0.03125,True,3.89888889,4.64333333
+A1,A0,10,9.589,7.356925,11.837125,10,0,0,1,0.001953125,True,positive,0.03125,True,9.17,10.2511111
+A2,A1,10,0.242,-1.334075,1.799075,6,4,0,0.6,0.76171875,False,positive,1,False,-0.201111111,0.67
+A3_original,A2,10,1.776,-0.365125,4.217125,6,4,0,0.6,0.17578125,False,positive,1,False,0.983333333,2.33333333
+A3_correct,A3_original,10,-1.405,-3.30405,0.16705,2,8,0,0.2,0.125,False,negative,1,False,-1.78888889,-0.604444444
+A3_correct,R0,10,0.979,-0.604425,2.637075,6,4,0,0.6,0.24609375,False,positive,1,False,0.504444444,1.32666667
+R2_counter,A3_correct,10,1.845,-0.351025,4.44095,8,2,0,0.8,0.166015625,False,positive,1,False,0.752222222,2.51444444
+R3_observed,R2_counter,10,-0.514,-2.53405,1.451075,4,6,0,0.4,0.638671875,False,negative,1,False,-1.05444444,-0.0788888889
+H1_original,R3_observed,10,-0.733,-3.63815,2.235125,4,6,0,0.4,0.623046875,False,negative,1,False,-1.74444444,0.332222222
+H1_isolated,H1_original,10,-0.549,-3.2121,3.419025,2,8,0,0.2,0.86328125,False,negative,1,False,-2.30666667,-0.0155555556
+H2_future,H1_isolated,10,0.558,-0.92205,2.2302,6,4,0,0.6,0.544921875,False,positive,1,False,-0.0455555556,0.918888889
+D1,D0,10,-3.108,-5.6163,-0.809,1,9,0,0.1,0.021484375,True,negative,0.30078125,False,-3.70444444,-2.15222222
+D1_fixed,D1,10,0.837,-2.10835,3.7311,6,4,0,0.6,0.59375,False,positive,1,False,-0.225555556,1.62888889
+D2,D1_fixed,10,-1.622,-3.8747,0.694,3,7,0,0.3,0.20703125,False,negative,1,False,-2.26444444,-0.852222222
+D3,D2,10,-0.975,-3.6313,1.971275,3,7,0,0.3,0.501953125,False,negative,1,False,-1.9,-0.425555556
+O1,D1,10,-0.512,-3.043475,2.177675,4,6,0,0.4,0.720703125,False,negative,1,False,-1.32666667,0.0533333333

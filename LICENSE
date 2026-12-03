@@ -1,6 +1,11 @@
-MIT License
+MIT License (Code) & CC BY 4.0 (Experimental Data and Figures)
 
-Copyright (c) 2026 DuanBH-code
+========================================================================
+1. Software and Code — MIT License
+========================================================================
+
+Copyright (c) 2026 Chen Wang, Bo-Chi Duan, Li-Jia Xu, Tak-Ming Chan,
+Ahmed Elghazouli, Jia-Jun Jiang, Han-Bo Zhang, An-Xin Guo, and Hui Li
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -19,3 +24,26 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+========================================================================
+2. Experimental Data and Manuscript Figures — CC BY 4.0
+========================================================================
+
+Unless otherwise noted below, original experimental records, statistical
+tables, and manuscript figures in `manuscript_data/`, `manuscript_figures/`,
+and `paper_training_data/` are licensed under the Creative Commons
+Attribution 4.0 International License (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/
+
+========================================================================
+3. Third-Party Map Data — OpenStreetMap (ODbL 1.0)
+========================================================================
+
+The simulated 2 km x 2 km urban road-network and building scenario data
+(`paper_training_data/cache/hit_first_campus_2km_osm_scenario.json.xz`
+and derived scenario files) incorporate OpenStreetMap data:
+(c) OpenStreetMap contributors, distributed under the Open Data Commons
+Open Database License 1.0 (ODbL):
+https://opendatacommons.org/licenses/odbl/1-0/
+
+See `code_for_reproduction/NOTICES.md` for additional third-party notices.

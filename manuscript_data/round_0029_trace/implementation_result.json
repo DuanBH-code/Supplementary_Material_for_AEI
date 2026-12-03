@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "trial_id": "trial_0029",
+  "candidate_id": "trial_0029:636044354bde4a83ad86747719af967f",
+  "base_commit": "0a0fcf5d0dcfcd694064e4ed73c219dcb42e9d2e",
+  "candidate_revision": 1,
+  "frozen_file_sha256": "sha256:6aecd53b79c1ef0fadead68bcad1079862ed928f6a7cba1ff1dad256881168d6",
+  "final_diff_path": "trace/final.diff",
+  "final_diff_sha256": "sha256:518bc010db169b91dfd692bced9de31c5c040bee1744a2ad4abbbc6a32fb9e72",
+  "final_diff_summary_path": "trace/final_diff_summary.json",
+  "validation_report_ref": "trace/sessions/636044354bde4a83ad86747719af967f/conformance/rev1.json",
+  "conformance_artifact_ref": "trace/sessions/636044354bde4a83ad86747719af967f/conformance/rev1.json",
+  "implementation_id": "sha256:9e1a22dada3e029a0c6cd0597b1f7bad3c91f8b20ab80da64eca5bd7c69ea253"
+}

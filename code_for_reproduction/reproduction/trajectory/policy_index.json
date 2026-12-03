@@ -1,0 +1,302 @@
+{
+  "trial_0000": {
+    "commit": "9c613de81b77b781c0705855541f4f34d96f4c8b",
+    "commit_subject": "trial_0000: root evaluated RL state",
+    "path": "policies/trial_0000.py",
+    "sha256": "a5cfc897dbc98b39e40cda34c17c5d9da9c15fe26b67b20bde76e8f788d08c39"
+  },
+  "trial_0001": {
+    "commit": "609b25053e38b873494db214d4663f3b0975218d",
+    "commit_subject": "trial_0001: Implement task-aware action filtering by activating the existing filter",
+    "path": "policies/trial_0001.py",
+    "sha256": "d05c41c471f639a15f39ae3b81380c6fc2aa5aacbf469e0441c26e749389aca5"
+  },
+  "trial_0002": {
+    "commit": "9a27234336dbd3974dd8d0907ac29ac1f848830c",
+    "commit_subject": "trial_0002: Add unit-conditioned building attention to QuakeFeatureExtractor: comput",
+    "path": "policies/trial_0002.py",
+    "sha256": "b9dfdea389d686ab0224311a41d85d84422e1480f8f3b12bbe13b61eb69a5f83"
+  },
+  "trial_0003": {
+    "commit": "15c1bc1c6a1f31da6a135882deaafea15b3b7f95",
+    "commit_subject": "trial_0003: Increase training budget from 262k to 1M timesteps and add a cosine lear",
+    "path": "policies/trial_0003.py",
+    "sha256": "c49014fd0d8cfed98b1e4c7f915b9472a8966292c7a3cdf5e51dc2077af9552c"
+  },
+  "trial_0004": {
+    "commit": "b79b1d24924b151116647f4eab06ad2b71f6af17",
+    "commit_subject": "trial_0004: Add peer-target coordination features to QuakeFeatureExtractor \u2014 each un",
+    "path": "policies/trial_0004.py",
+    "sha256": "974fb5450c507f81f4a3ff02df42797b61dfdd54132871fb5675128264664a5b"
+  },
+  "trial_0005": {
+    "commit": "a0cac001a476c51b22ce95aa37d15bd688a38481",
+    "commit_subject": "trial_0005: Increase reward shaping weights for the search-discovery pipeline: searc",
+    "path": "policies/trial_0005.py",
+    "sha256": "12dc5d388e8b39a240e72a763563edef73d75de6f24f5f377ce4a246cefb814a"
+  },
+  "trial_0007": {
+    "commit": "d502c07b7cbb9be8d8a0dbc67d78b506110bb36a",
+    "commit_subject": "trial_0007: Add per-unit-type feature projection layers before the policy/action hea",
+    "path": "policies/trial_0007.py",
+    "sha256": "35de8e97285a6c1e3157d16516a65f0dc683add92447c5aeb360632ff2282f34"
+  },
+  "trial_0008": {
+    "commit": "386ed2f1cb522d7ac9a276cf4f10eba72d711e70",
+    "commit_subject": "trial_0008: Extend training to 2M total steps with best-model checkpointing (evaluat",
+    "path": "policies/trial_0008.py",
+    "sha256": "37922316a873c699bcac5464399af7089dbdfb1ffa0f7310d3c859c1b091555a"
+  },
+  "trial_0009": {
+    "commit": "bc6bd1bdd00854773f3821fb4c58ff5f1dbcc45c",
+    "commit_subject": "trial_0009: Add per-unit-type feature projections to the policy path ONLY (5 \u00d7 Linea",
+    "path": "policies/trial_0009.py",
+    "sha256": "f150d762048c33a6005f93ebaacb3da664707845c769a2386f918510bf0f24bf"
+  },
+  "trial_0010": {
+    "commit": "921e3b184b387cbbc412e30ea3778b86f3a38e44",
+    "commit_subject": "trial_0010: Add a passivity penalty to RewardShapingWrapper that penalizes assignabl",
+    "path": "policies/trial_0010.py",
+    "sha256": "872c8bd8e969bfa263a8cfcc2df100ea47d88913e1f173f2d52b57a4d109cf51"
+  },
+  "trial_0011": {
+    "commit": "5b17263da97b41e90035b1c095582c7b4e437ebb",
+    "commit_subject": "trial_0011: Add per-unit-type feature projections ONLY (no per-unit action heads) to",
+    "path": "policies/trial_0011.py",
+    "sha256": "fa968ea9211002a9b7b583e649c89b3a7465411f234b7081995711986d637d1b"
+  },
+  "trial_0012": {
+    "commit": "d57807713a2a7e92cf8441d128eed049406e0886",
+    "commit_subject": "trial_0012: Add attention-to-logit skip connection in QuakeFeatureExtractor \u2014 inject",
+    "path": "policies/trial_0012.py",
+    "sha256": "dc84ead1aabd625951f9b303bf7d97102a4c43f1eff7cdfd95d3ae33369f00fc"
+  },
+  "trial_0013": {
+    "commit": "ade12d699efb86cb72296ff97c45013b92914d7e",
+    "commit_subject": "trial_0013: Add road-network urgency features (\"clearance context\") to per-building",
+    "path": "policies/trial_0013.py",
+    "sha256": "fe5d61e2f549a26447c841ba0cbb5a58f58f6beb6cb51661acec808b8fa3a823"
+  },
+  "trial_0014": {
+    "commit": "266b87168af2f798d96b0b65368ebb1f45bdc003",
+    "commit_subject": "trial_0014: Increase passivity_penalty from 0.03 to 0.08 in RewardShaperConfig defau",
+    "path": "policies/trial_0014.py",
+    "sha256": "e14249f362bb1fa6f37c0290e16d35fa5cf5589d1b175a39f11a77ec2847b54e"
+  },
+  "trial_0015": {
+    "commit": "12f79541b2c2f46609754ce55af2b4a38841faa3",
+    "commit_subject": "trial_0015: Add anti-duplication peer-mean logit subtraction in SkipConnectionMaskab",
+    "path": "policies/trial_0015.py",
+    "sha256": "2d3ae965262bedd0c5e98fc1a579d6eb88f9748e7336ac3bfc4890b1678292ca"
+  },
+  "trial_0016": {
+    "commit": "270399c3a4adf9988435db1885725b4227113d5d",
+    "commit_subject": "trial_0016: Replace the uniform passivity_penalty_weight (0.03 for all 12 units) wit",
+    "path": "policies/trial_0016.py",
+    "sha256": "5c4de003e3f85dd834277a834d08d35ad176284975002592d38bee6c4a306660"
+  },
+  "trial_0017": {
+    "commit": "4fb3df65cd074e3b5b042b7684f21cf594821003",
+    "commit_subject": "trial_0017: Add 4 building urgency features (time_since_discovery, unrescued_count,",
+    "path": "policies/trial_0017.py",
+    "sha256": "b1fd2d54025a0bf313373318bdf86388c3c1a66b11f7b55ee692a7a0eaed2ca6"
+  },
+  "trial_0018": {
+    "commit": "444bc74a708ac6d386dc005070a8c3705fb677ee",
+    "commit_subject": "trial_0018: Replace max-normalization of the 4 urgency features in QuakeFeatureExtra",
+    "path": "policies/trial_0018.py",
+    "sha256": "e9a02e28b6de24809fd35aaec7637eaf97b6bab136cd58760540b0f047d7fe79"
+  },
+  "trial_0019": {
+    "commit": "009e9d4571f57e9b784302769ea4e104c20d50b7",
+    "commit_subject": "trial_0019: Add a per-step backlog-level penalty (-0.015 * backlog_count) to RewardS",
+    "path": "policies/trial_0019.py",
+    "sha256": "4e50bdbd6637fc2e0dce77c5da50c65e1bb550926a71017e2c10e9e1adb10ee3"
+  },
+  "trial_0020": {
+    "commit": "75bcb424cc30a10933b1778a52c36f24dd99c995",
+    "commit_subject": "trial_0020: Replace per-batch max-normalization of the 4 urgency features in QuakeFe",
+    "path": "policies/trial_0020.py",
+    "sha256": "d718366cf3e56d2ceca11f5841f9435d9211671d90639eb42fb78015b02d9847"
+  },
+  "trial_0021": {
+    "commit": "c22803beebee89086d1fa993f448597292b6d734",
+    "commit_subject": "trial_0021: Add per-unit-type query projections to the cross-attention mechanism in",
+    "path": "policies/trial_0021.py",
+    "sha256": "62b819ae1944d4e06cd37d7167b89507a2e07beeab403b2978529a18068fe4ce"
+  },
+  "trial_0022": {
+    "commit": "18124c973db0416a03cabbc9b23bb1a2d9da7881",
+    "commit_subject": "trial_0022: Add a learnable urgency bias (nn.Parameter initialized to zero) to the c",
+    "path": "policies/trial_0022.py",
+    "sha256": "7fd97d734d9a1f6747b316e77ac323f522c59c012a7282acef2e2578bbae1ea5"
+  },
+  "trial_0023": {
+    "commit": "2155e1ae333e884f81f5a4000d4213ce9fae1a62",
+    "commit_subject": "trial_0023: Add auxiliary per-building binary prediction heads (rescue_head, death_h",
+    "path": "policies/trial_0023.py",
+    "sha256": "6abd3132ac659dfbfe6b5a54de3a9cd43f375ee8b1464afbc6b361b80ea36e00"
+  },
+  "trial_0024": {
+    "commit": "6eb1fda43182864a8a7ba580237103ff4ca3d821",
+    "commit_subject": "trial_0024: Add TYPE-SPECIFIC urgency bias to cached cross-attention logits in SkipC",
+    "path": "policies/trial_0024.py",
+    "sha256": "5b0d77cd096a4f1c9fc07d92194920539d474e6d67ebdb092799f36645f73503"
+  },
+  "trial_0025": {
+    "commit": "c6ed373f3eb5af600fa8795a13604afc439fd654",
+    "commit_subject": "trial_0025: Add stop-gradient isolated auxiliary building-level prediction heads (re",
+    "path": "policies/trial_0025.py",
+    "sha256": "3541970c3a35770c48af39f88065e3bc72c5f772277c301c7057103c20e4b41e"
+  },
+  "trial_0026": {
+    "commit": "df27632bc7e80d0926e31b04027189136737e4f5",
+    "commit_subject": "trial_0026: Change urgency_logit_bias initialization from nn.Parameter(torch.zeros(1",
+    "path": "policies/trial_0026.py",
+    "sha256": "b9bb4a8428d518c32ce430e1e902c97351bf72fd35c762269d0a44ecc49d9c6d"
+  },
+  "trial_0027": {
+    "commit": "0a0fcf5d0dcfcd694064e4ed73c219dcb42e9d2e",
+    "commit_subject": "trial_0027: Add a learnable rescue-prediction logit bias for rescue+medical units in",
+    "path": "policies/trial_0027.py",
+    "sha256": "66a35b388966250705cf31d842b7f652afc25a64e6b1f9531567df7c34ac7374"
+  },
+  "trial_0028": {
+    "commit": "4c8289fb25311473135925a967ac7787e0741111",
+    "commit_subject": "trial_0028: Add a learnable NOOP_SUPPRESS nn.Parameter (init 0.5) to SkipConnectionM",
+    "path": "policies/trial_0028.py",
+    "sha256": "700b2e70564163a704ee22458035961e45205bc11df47fe79079b0090150a0b7"
+  },
+  "trial_0029": {
+    "commit": "3a8d7cd992ba5dae474130407aa7235c7937c917",
+    "commit_subject": "trial_0029: Add a distance skip connection: cache the 12\u00d736 unit-to-building shortes",
+    "path": "policies/trial_0029.py",
+    "sha256": "6aecd53b79c1ef0fadead68bcad1079862ed928f6a7cba1ff1dad256881168d6"
+  },
+  "trial_0031": {
+    "commit": "3aee789f139a915c1ef6670db134d9a88feb6b5a",
+    "commit_subject": "trial_0031: Add a learnable noop_suppress parameter (nn.Parameter shape (1,), init=0",
+    "path": "policies/trial_0031.py",
+    "sha256": "486419f9e5a539b363ad40c9059b959754c889109cdde66db0a1e8e00e72ca35"
+  },
+  "trial_0032": {
+    "commit": "e5c4e1ea6b5564ea72a2e6374ce83dc08ce5cb36",
+    "commit_subject": "trial_0032: Re-enable gradient flow from auxiliary BCE loss to the building encoder",
+    "path": "policies/trial_0032.py",
+    "sha256": "abc6c22e69e6beee4d0e72976563cddb34895b07b08940bbd58a0e8f8504f14e"
+  },
+  "trial_0033": {
+    "commit": "79538bb31fa171fdbc09b15bb9e9b74934ccd1ce",
+    "commit_subject": "trial_0033: Add a learnable noop_suppress parameter (nn.Parameter, init=0.1) subtrac",
+    "path": "policies/trial_0033.py",
+    "sha256": "cd364286242cacb8df73afb9fa8c58dd00c927edbbf77c77dd2d1b8e0e67bcdb"
+  },
+  "trial_0034": {
+    "commit": "bcebfc92d2b53447bd3c21ebdc331929d772f0ba",
+    "commit_subject": "trial_0034: Replace single-head cross-attention (nn.MultiheadAttention(embed_dim=16,",
+    "path": "policies/trial_0034.py",
+    "sha256": "61fc3ca71b3575ee54d21a70078c8af710b3e2acbfadcd6a17d0fec33231ada4"
+  },
+  "trial_0035": {
+    "commit": "a10d0f6076daab286445232bc480a3ed0afb653e",
+    "commit_subject": "trial_0035: Modulate cross-attention key vectors by rescue-prediction gating before",
+    "path": "policies/trial_0035.py",
+    "sha256": "ef101e178895c292143d52c68f74b2852da45f37e00ccb8db386777d1a456a15"
+  },
+  "trial_0036": {
+    "commit": "bbc1b377de1e79dabf27183751c15585a7ef0c89",
+    "commit_subject": "trial_0036: Replace the single shared action_net output layer (Linear(128\u2192444)) with",
+    "path": "policies/trial_0036.py",
+    "sha256": "2eef59568b4971e477a40d66e96fe9fbd9aa91ba8c3b9e2b8fe050b3351c0b56"
+  },
+  "trial_0037": {
+    "commit": "65286f45182b437e59b83b3c20bd5f7bce18ef25",
+    "commit_subject": "trial_0037: Replace the single shared attn_logit_scale with FIVE per-unit-type learn",
+    "path": "policies/trial_0037.py",
+    "sha256": "fa72ec815dedddba2f9302c110be496aafbd6f6e10cee03a429d2fc020745bd5"
+  },
+  "trial_0038": {
+    "commit": "4a8eb626e0360cce68a701f601d6f5854674ecfb",
+    "commit_subject": "trial_0038: Add a single layer of nn.MultiheadAttention(32, 1, batch_first=True) as",
+    "path": "policies/trial_0038.py",
+    "sha256": "79540b53446f7c556176976243d480f0aaf0804fabfc6d05629a123f568bb400"
+  },
+  "trial_0039": {
+    "commit": "ed991743bc2e008ed5e181b9dc78fcf1395b5b9a",
+    "commit_subject": "trial_0039: Split the critic value head into two type-group value heads (exploration",
+    "path": "policies/trial_0039.py",
+    "sha256": "7732d20959a76c835faaa4858766bedaf0a1ad582ee14c410646867a4b45abce"
+  },
+  "trial_0040": {
+    "commit": "559f7896cce28f1b8cf9a2309a6614d912f75b24",
+    "commit_subject": "trial_0040: Add a single round of residual self-attention with LayerNorm across the",
+    "path": "policies/trial_0040.py",
+    "sha256": "e661f15bba13c8444c620b78dfb8f46151b3c858cd4bddb1b17e2d5d5cceef21"
+  },
+  "trial_0041": {
+    "commit": "880eb7ddb3506f911a8bd073064780de32e1f970",
+    "commit_subject": "trial_0041: Replace the flat backlog penalty with an urgency-weighted backlog penalt",
+    "path": "policies/trial_0041.py",
+    "sha256": "79a9d2cea5b77edede6728db682eaa6d285225015e652898f2fab7b13521ce27"
+  },
+  "trial_0042": {
+    "commit": "8b6d8e011fc103f4e7d5f1ee09a15d668d37f381",
+    "commit_subject": "trial_0042: Add a learned per-building reward-value prediction head (reward_value_he",
+    "path": "policies/trial_0042.py",
+    "sha256": "625a4e57181d00c08b6aebf4513c51a57dcadacb26f9fb3e4ab2c991f8d14f97"
+  },
+  "trial_0043": {
+    "commit": "d5778155f245850978e8d4a586011cf1dae15035",
+    "commit_subject": "trial_0043: Multiply the existing rescue-prediction logit bias by each building's no",
+    "path": "policies/trial_0043.py",
+    "sha256": "c7e1f2f66b5e35d03275c8c0d06f9863d1422d4903b878e8185eaceefe535b99"
+  },
+  "trial_0050": {
+    "commit": "a76dfc3e54a61f5758c7c99bb8c3b91d5ea447db",
+    "commit_subject": "trial_0050: Change rescue-prediction head training from episode-terminal binary labe",
+    "path": "policies/trial_0050.py",
+    "sha256": "f30c8843da2fce596e0741413f5226bb1a12868006fcfbf5df43f82abcfeeae2"
+  },
+  "trial_0051": {
+    "commit": "d553f7e938a67357f6faf6b0bbe2f5952a51a944",
+    "commit_subject": "trial_0051: Initialize rescue_pred_weight to nn.Parameter(torch.tensor(2.0)) instead",
+    "path": "policies/trial_0051.py",
+    "sha256": "453abd243653a541710576b88e35086981a0d3206eb0cb2fb72fcb80852a73c2"
+  },
+  "trial_0052": {
+    "commit": "e7f1e19627128a844aaeedbd66ae8f684d51bdcc",
+    "commit_subject": "trial_0052: Add per-unit-type LINEAR building projections (no activation) before cro",
+    "path": "policies/trial_0052.py",
+    "sha256": "0c2a6cd9c97e6ca84b889f0a7e5c84b94fe3cd9451671630f2d2f9368f2725e2"
+  },
+  "trial_0054": {
+    "commit": "49138d98b3f65f2a5f966d5d697c6c510c92e7ac",
+    "commit_subject": "trial_0054: Add a per-building actionability logit bias (nn.Parameter, init=1.0) app",
+    "path": "policies/trial_0054.py",
+    "sha256": "3dbeeac0433c6eb9a99c936bc6972d52e30fe8779fbb47e46b5403a72d89c69a"
+  },
+  "trial_0057": {
+    "commit": "91fcd5f521a42ecb2fdd736daa6ad303bebe5a9d",
+    "commit_subject": "trial_0057: Add per-building unit-occupancy features (5-dim per-type aggregated disp",
+    "path": "policies/trial_0057.py",
+    "sha256": "e3a506cecb7075ee93c6831e9a69833c1e64084e152cd6d4eaa88c61fe716c58"
+  },
+  "trial_0058": {
+    "commit": "0b61f9c3c7f0cb4acf24ffc52593c4920d34bb99",
+    "commit_subject": "trial_0058: Add a continuous unrescued-count logit bias for rescue units (units 2-5)",
+    "path": "policies/trial_0058.py",
+    "sha256": "9d0ab02e077dade04d57bbccd6bc24a38018235521c1b643f08517c86cd221e2"
+  },
+  "trial_0059": {
+    "commit": "424b3f2391bbe54c7c19c53e3662c0506c1eaae6",
+    "commit_subject": "trial_0059: Add a quality-weighted dispatch reward shaping bonus (dispatch_quality_w",
+    "path": "policies/trial_0059.py",
+    "sha256": "1c4348173f00eae44650763f29f89a057046fe2bb29d422128f1a066a8323d60"
+  },
+  "trial_0060": {
+    "commit": "5b4111ddc873a0baa3e8afbbc869cac74c3c1e2f",
+    "commit_subject": "trial_0060: Implement thresholded, sublinear rescue-readiness logit bias in SkipConn",
+    "path": "policies/trial_0060.py",
+    "sha256": "6dc7e5f31785a1b43a17a573a4a1049af098d3975b2dc2cab1f91875257999b0"
+  }
+}

@@ -1,0 +1,47 @@
+# Secrets and local environment files
+.env
+.env.*
+!.env.example
+
+# Python caches and virtual environments
+__pycache__/
+*.py[co]
+.venv/
+.pytest_cache/
+.build/
+build/
+dist/
+*.egg-info/
+
+# Runtime workspaces and generated experiment outputs
+paper_training_data/_workspaces/
+_workspaces/
+.runtime_cache/
+runtime_cache/
+code_for_reproduction/reproduction/new_runs/
+code_for_reproduction/reproduction/**/figures/
+code_for_reproduction/run/*
+code_for_reproduction/agent_logs/*
+code_for_reproduction/tests/test_results_*.txt
+
+# OS and editor metadata
+.DS_Store
+__MACOSX/
+._*
+.specstory/
+.cursor/
+.codex/
+.agents/
+.claude/
+.gemini/
+.cursorindexingignore
+.cursorrules
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+CODEX.md
+copilot-instructions.md
+
+# Retain distributable wheels
+!code_for_reproduction/wheels/
+!code_for_reproduction/wheels/*.whl

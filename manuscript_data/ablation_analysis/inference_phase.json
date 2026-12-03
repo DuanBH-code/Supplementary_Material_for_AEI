@@ -1,0 +1,740 @@
+{
+  "generated_at_utc": "2026-09-20T14:00:29Z",
+  "scope": "Completed inference intervention phase only; retraining remains separate.",
+  "models": 5,
+  "scenarios": 100,
+  "bootstrap_replicates": 2000,
+  "bootstrap_seed": 20260920,
+  "multiplicity": "Exploratory unadjusted intervals, not confirmatory multiple-testing claims.",
+  "means": {
+    "heuristic": {
+      "rescue_ratio": 0.45309999999999995,
+      "death_ratio": 0.4701000000000001,
+      "alive_unrescued_ratio": 0.07680000000000001,
+      "discovery_ratio": 0.8836999999999999,
+      "mean_response_time_hours": 19.95615048162988,
+      "mean_travel_distance": 12273.9766340739,
+      "backlog_mean": 9.078456033895419,
+      "backlog_final": 2.51,
+      "duplicate_excess_rate": 0.1280913680941801,
+      "invalid_assignments": 6.59,
+      "road_restoration_ratio": 0.12637557623337947
+    },
+    "original": {
+      "rescue_ratio": 0.48954000000000003,
+      "death_ratio": 0.47978000000000004,
+      "alive_unrescued_ratio": 0.030680000000000006,
+      "discovery_ratio": 0.95526,
+      "mean_response_time_hours": 21.77360211953413,
+      "mean_travel_distance": 16415.40756200681,
+      "backlog_mean": 9.508254621160578,
+      "backlog_final": 0.966,
+      "duplicate_excess_rate": 0.12004018199816517,
+      "invalid_assignments": 3.5,
+      "road_restoration_ratio": 0.11807964837342967
+    },
+    "no_distance": {
+      "rescue_ratio": 0.48952000000000007,
+      "death_ratio": 0.47978000000000004,
+      "alive_unrescued_ratio": 0.03070000000000001,
+      "discovery_ratio": 0.95518,
+      "mean_response_time_hours": 21.77163133141307,
+      "mean_travel_distance": 16414.333928134205,
+      "backlog_mean": 9.510780944389717,
+      "backlog_final": 0.966,
+      "duplicate_excess_rate": 0.12009751891587163,
+      "invalid_assignments": 3.49,
+      "road_restoration_ratio": 0.11805532920952655
+    },
+    "no_attention": {
+      "rescue_ratio": 0.34546000000000004,
+      "death_ratio": 0.50338,
+      "alive_unrescued_ratio": 0.15116,
+      "discovery_ratio": 0.7612599999999999,
+      "mean_response_time_hours": 20.71961839634556,
+      "mean_travel_distance": 13741.238645972704,
+      "backlog_mean": 9.362725,
+      "backlog_final": 5.842,
+      "duplicate_excess_rate": 0.07965335499559076,
+      "invalid_assignments": 2.138,
+      "road_restoration_ratio": 0.11684121523254604
+    },
+    "no_peer": {
+      "rescue_ratio": 0.49113999999999997,
+      "death_ratio": 0.47848,
+      "alive_unrescued_ratio": 0.030380000000000008,
+      "discovery_ratio": 0.95506,
+      "mean_response_time_hours": 21.587025045566037,
+      "mean_travel_distance": 16659.125645518598,
+      "backlog_mean": 9.550926759335129,
+      "backlog_final": 0.89,
+      "duplicate_excess_rate": 0.13894770869986342,
+      "invalid_assignments": 3.778,
+      "road_restoration_ratio": 0.11978573032878867
+    }
+  },
+  "effects": [
+    {
+      "condition": "original",
+      "reference": "heuristic",
+      "metric": "rescue_ratio",
+      "mean_delta": 0.03644,
+      "ci95": [
+        0.0259795,
+        0.0461405
+      ],
+      "positive_pairs": 365,
+      "equal_pairs": 43,
+      "negative_pairs": 92
+    },
+    {
+      "condition": "original",
+      "reference": "heuristic",
+      "metric": "death_ratio",
+      "mean_delta": 0.00968,
+      "ci95": [
+        0.003479500000000001,
+        0.016780999999999994
+      ],
+      "positive_pairs": 268,
+      "equal_pairs": 93,
+      "negative_pairs": 139
+    },
+    {
+      "condition": "original",
+      "reference": "heuristic",
+      "metric": "alive_unrescued_ratio",
+      "mean_delta": -0.046119999999999994,
+      "ci95": [
+        -0.0550205,
+        -0.0376785
+      ],
+      "positive_pairs": 43,
+      "equal_pairs": 46,
+      "negative_pairs": 411
+    },
+    {
+      "condition": "original",
+      "reference": "heuristic",
+      "metric": "discovery_ratio",
+      "mean_delta": 0.07156,
+      "ci95": [
+        0.05661499999999999,
+        0.086401
+      ],
+      "positive_pairs": 416,
+      "equal_pairs": 36,
+      "negative_pairs": 48
+    },
+    {
+      "condition": "original",
+      "reference": "heuristic",
+      "metric": "mean_response_time_hours",
+      "mean_delta": 1.817451637904238,
+      "ci95": [
+        0.7848045434747093,
+        2.962250449007124
+      ],
+      "positive_pairs": 333,
+      "equal_pairs": 0,
+      "negative_pairs": 167
+    },
+    {
+      "condition": "original",
+      "reference": "heuristic",
+      "metric": "mean_travel_distance",
+      "mean_delta": 4141.430927932907,
+      "ci95": [
+        3575.489951725987,
+        4755.201178114744
+      ],
+      "positive_pairs": 479,
+      "equal_pairs": 0,
+      "negative_pairs": 21
+    },
+    {
+      "condition": "original",
+      "reference": "heuristic",
+      "metric": "backlog_mean",
+      "mean_delta": 0.4297985872651596,
+      "ci95": [
+        -0.14808333128236073,
+        1.043844501849984
+      ],
+      "positive_pairs": 273,
+      "equal_pairs": 0,
+      "negative_pairs": 227
+    },
+    {
+      "condition": "original",
+      "reference": "heuristic",
+      "metric": "backlog_final",
+      "mean_delta": -1.544,
+      "ci95": [
+        -2.0061,
+        -1.104
+      ],
+      "positive_pairs": 53,
+      "equal_pairs": 136,
+      "negative_pairs": 311
+    },
+    {
+      "condition": "original",
+      "reference": "heuristic",
+      "metric": "duplicate_excess_rate",
+      "mean_delta": -0.008051186096014924,
+      "ci95": [
+        -0.021094805057524497,
+        0.006447147692754915
+      ],
+      "positive_pairs": 198,
+      "equal_pairs": 1,
+      "negative_pairs": 301
+    },
+    {
+      "condition": "original",
+      "reference": "heuristic",
+      "metric": "invalid_assignments",
+      "mean_delta": -3.09,
+      "ci95": [
+        -3.948,
+        -2.178
+      ],
+      "positive_pairs": 80,
+      "equal_pairs": 38,
+      "negative_pairs": 382
+    },
+    {
+      "condition": "original",
+      "reference": "heuristic",
+      "metric": "road_restoration_ratio",
+      "mean_delta": -0.008295927859949799,
+      "ci95": [
+        -0.015012937790085855,
+        -0.001057804248683433
+      ],
+      "positive_pairs": 178,
+      "equal_pairs": 58,
+      "negative_pairs": 264
+    },
+    {
+      "condition": "no_distance",
+      "reference": "original",
+      "metric": "rescue_ratio",
+      "mean_delta": -2.000000000000002e-05,
+      "ci95": [
+        -0.00012000000000000011,
+        0.0
+      ],
+      "positive_pairs": 0,
+      "equal_pairs": 499,
+      "negative_pairs": 1
+    },
+    {
+      "condition": "no_distance",
+      "reference": "original",
+      "metric": "death_ratio",
+      "mean_delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "positive_pairs": 0,
+      "equal_pairs": 500,
+      "negative_pairs": 0
+    },
+    {
+      "condition": "no_distance",
+      "reference": "original",
+      "metric": "alive_unrescued_ratio",
+      "mean_delta": 2.000000000000002e-05,
+      "ci95": [
+        0.0,
+        0.00012000000000000011
+      ],
+      "positive_pairs": 1,
+      "equal_pairs": 499,
+      "negative_pairs": 0
+    },
+    {
+      "condition": "no_distance",
+      "reference": "original",
+      "metric": "discovery_ratio",
+      "mean_delta": -8.000000000000007e-05,
+      "ci95": [
+        -0.0003200000000000003,
+        0.0
+      ],
+      "positive_pairs": 0,
+      "equal_pairs": 498,
+      "negative_pairs": 2
+    },
+    {
+      "condition": "no_distance",
+      "reference": "original",
+      "metric": "mean_response_time_hours",
+      "mean_delta": -0.001970788121055577,
+      "ci95": [
+        -0.014168392480710966,
+        0.005944701905506902
+      ],
+      "positive_pairs": 4,
+      "equal_pairs": 490,
+      "negative_pairs": 6
+    },
+    {
+      "condition": "no_distance",
+      "reference": "original",
+      "metric": "mean_travel_distance",
+      "mean_delta": -1.0736338726006616,
+      "ci95": [
+        -13.224068980946933,
+        7.116953363066795
+      ],
+      "positive_pairs": 7,
+      "equal_pairs": 489,
+      "negative_pairs": 4
+    },
+    {
+      "condition": "no_distance",
+      "reference": "original",
+      "metric": "backlog_mean",
+      "mean_delta": 0.00252632322913861,
+      "ci95": [
+        -0.0007333333333333343,
+        0.010158073645426223
+      ],
+      "positive_pairs": 5,
+      "equal_pairs": 491,
+      "negative_pairs": 4
+    },
+    {
+      "condition": "no_distance",
+      "reference": "original",
+      "metric": "backlog_final",
+      "mean_delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "positive_pairs": 0,
+      "equal_pairs": 500,
+      "negative_pairs": 0
+    },
+    {
+      "condition": "no_distance",
+      "reference": "original",
+      "metric": "duplicate_excess_rate",
+      "mean_delta": 5.733691770649743e-05,
+      "ci95": [
+        -0.00018335403338550445,
+        0.0003938818126044955
+      ],
+      "positive_pairs": 5,
+      "equal_pairs": 491,
+      "negative_pairs": 4
+    },
+    {
+      "condition": "no_distance",
+      "reference": "original",
+      "metric": "invalid_assignments",
+      "mean_delta": -0.01,
+      "ci95": [
+        -0.048,
+        0.008
+      ],
+      "positive_pairs": 1,
+      "equal_pairs": 496,
+      "negative_pairs": 3
+    },
+    {
+      "condition": "no_distance",
+      "reference": "original",
+      "metric": "road_restoration_ratio",
+      "mean_delta": -2.431916390312533e-05,
+      "ci95": [
+        -0.0002206813385589389,
+        9.554818611194698e-05
+      ],
+      "positive_pairs": 1,
+      "equal_pairs": 498,
+      "negative_pairs": 1
+    },
+    {
+      "condition": "no_attention",
+      "reference": "original",
+      "metric": "rescue_ratio",
+      "mean_delta": -0.14407999999999999,
+      "ci95": [
+        -0.1664665,
+        -0.12257949999999998
+      ],
+      "positive_pairs": 10,
+      "equal_pairs": 6,
+      "negative_pairs": 484
+    },
+    {
+      "condition": "no_attention",
+      "reference": "original",
+      "metric": "death_ratio",
+      "mean_delta": 0.0236,
+      "ci95": [
+        0.015219499999999999,
+        0.0316205
+      ],
+      "positive_pairs": 347,
+      "equal_pairs": 85,
+      "negative_pairs": 68
+    },
+    {
+      "condition": "no_attention",
+      "reference": "original",
+      "metric": "alive_unrescued_ratio",
+      "mean_delta": 0.12047999999999999,
+      "ci95": [
+        0.09803899999999997,
+        0.144042
+      ],
+      "positive_pairs": 477,
+      "equal_pairs": 16,
+      "negative_pairs": 7
+    },
+    {
+      "condition": "no_attention",
+      "reference": "original",
+      "metric": "discovery_ratio",
+      "mean_delta": -0.194,
+      "ci95": [
+        -0.232268,
+        -0.15487599999999999
+      ],
+      "positive_pairs": 19,
+      "equal_pairs": 12,
+      "negative_pairs": 469
+    },
+    {
+      "condition": "no_attention",
+      "reference": "original",
+      "metric": "mean_response_time_hours",
+      "mean_delta": -1.0539837231885671,
+      "ci95": [
+        -3.0121497497928242,
+        0.6286993417833856
+      ],
+      "positive_pairs": 202,
+      "equal_pairs": 0,
+      "negative_pairs": 298
+    },
+    {
+      "condition": "no_attention",
+      "reference": "original",
+      "metric": "mean_travel_distance",
+      "mean_delta": -2674.1689160341025,
+      "ci95": [
+        -3427.0355913415588,
+        -1861.8441156887102
+      ],
+      "positive_pairs": 59,
+      "equal_pairs": 0,
+      "negative_pairs": 441
+    },
+    {
+      "condition": "no_attention",
+      "reference": "original",
+      "metric": "backlog_mean",
+      "mean_delta": -0.1455296211605779,
+      "ci95": [
+        -1.021790409981267,
+        0.6844489729536775
+      ],
+      "positive_pairs": 237,
+      "equal_pairs": 0,
+      "negative_pairs": 263
+    },
+    {
+      "condition": "no_attention",
+      "reference": "original",
+      "metric": "backlog_final",
+      "mean_delta": 4.876,
+      "ci95": [
+        3.9959,
+        5.87605
+      ],
+      "positive_pairs": 421,
+      "equal_pairs": 57,
+      "negative_pairs": 22
+    },
+    {
+      "condition": "no_attention",
+      "reference": "original",
+      "metric": "duplicate_excess_rate",
+      "mean_delta": -0.04038682700257439,
+      "ci95": [
+        -0.050689405220376224,
+        -0.030907525742825057
+      ],
+      "positive_pairs": 93,
+      "equal_pairs": 0,
+      "negative_pairs": 407
+    },
+    {
+      "condition": "no_attention",
+      "reference": "original",
+      "metric": "invalid_assignments",
+      "mean_delta": -1.362,
+      "ci95": [
+        -1.95,
+        -0.832
+      ],
+      "positive_pairs": 134,
+      "equal_pairs": 68,
+      "negative_pairs": 298
+    },
+    {
+      "condition": "no_attention",
+      "reference": "original",
+      "metric": "road_restoration_ratio",
+      "mean_delta": -0.0012384331408836487,
+      "ci95": [
+        -0.007508072590075381,
+        0.006051124872635463
+      ],
+      "positive_pairs": 200,
+      "equal_pairs": 59,
+      "negative_pairs": 241
+    },
+    {
+      "condition": "no_peer",
+      "reference": "original",
+      "metric": "rescue_ratio",
+      "mean_delta": 0.0016,
+      "ci95": [
+        -0.0034999999999999975,
+        0.0085
+      ],
+      "positive_pairs": 193,
+      "equal_pairs": 143,
+      "negative_pairs": 164
+    },
+    {
+      "condition": "no_peer",
+      "reference": "original",
+      "metric": "death_ratio",
+      "mean_delta": -0.0013000000000000006,
+      "ci95": [
+        -0.0035210000000000024,
+        0.0009409999999999954
+      ],
+      "positive_pairs": 113,
+      "equal_pairs": 241,
+      "negative_pairs": 146
+    },
+    {
+      "condition": "no_peer",
+      "reference": "original",
+      "metric": "alive_unrescued_ratio",
+      "mean_delta": -0.00030000000000000203,
+      "ci95": [
+        -0.0055804999999999995,
+        0.003720999999999988
+      ],
+      "positive_pairs": 133,
+      "equal_pairs": 231,
+      "negative_pairs": 136
+    },
+    {
+      "condition": "no_peer",
+      "reference": "original",
+      "metric": "discovery_ratio",
+      "mean_delta": -0.00019999999999999852,
+      "ci95": [
+        -0.0054605,
+        0.006500999999999996
+      ],
+      "positive_pairs": 149,
+      "equal_pairs": 208,
+      "negative_pairs": 143
+    },
+    {
+      "condition": "no_peer",
+      "reference": "original",
+      "metric": "mean_response_time_hours",
+      "mean_delta": -0.18657707396808676,
+      "ci95": [
+        -0.7871826794347192,
+        0.28958578428029524
+      ],
+      "positive_pairs": 237,
+      "equal_pairs": 1,
+      "negative_pairs": 262
+    },
+    {
+      "condition": "no_peer",
+      "reference": "original",
+      "metric": "mean_travel_distance",
+      "mean_delta": 243.71808351179135,
+      "ci95": [
+        -144.78457857968627,
+        594.8731954022018
+      ],
+      "positive_pairs": 273,
+      "equal_pairs": 0,
+      "negative_pairs": 227
+    },
+    {
+      "condition": "no_peer",
+      "reference": "original",
+      "metric": "backlog_mean",
+      "mean_delta": 0.04267213817455062,
+      "ci95": [
+        -0.22286706340910786,
+        0.2814376664797926
+      ],
+      "positive_pairs": 249,
+      "equal_pairs": 0,
+      "negative_pairs": 251
+    },
+    {
+      "condition": "no_peer",
+      "reference": "original",
+      "metric": "backlog_final",
+      "mean_delta": -0.076,
+      "ci95": [
+        -0.332,
+        0.15014999999999917
+      ],
+      "positive_pairs": 92,
+      "equal_pairs": 306,
+      "negative_pairs": 102
+    },
+    {
+      "condition": "no_peer",
+      "reference": "original",
+      "metric": "duplicate_excess_rate",
+      "mean_delta": 0.018907526701698294,
+      "ci95": [
+        0.010490600484140454,
+        0.027937190144738222
+      ],
+      "positive_pairs": 355,
+      "equal_pairs": 2,
+      "negative_pairs": 143
+    },
+    {
+      "condition": "no_peer",
+      "reference": "original",
+      "metric": "invalid_assignments",
+      "mean_delta": 0.278,
+      "ci95": [
+        -0.16805,
+        0.7500499999999998
+      ],
+      "positive_pairs": 226,
+      "equal_pairs": 69,
+      "negative_pairs": 205
+    },
+    {
+      "condition": "no_peer",
+      "reference": "original",
+      "metric": "road_restoration_ratio",
+      "mean_delta": 0.0017060819553589854,
+      "ci95": [
+        -0.0010683549450004014,
+        0.004406829105528596
+      ],
+      "positive_pairs": 209,
+      "equal_pairs": 112,
+      "negative_pairs": 179
+    }
+  ],
+  "sources": [
+    {
+      "path": "results/heuristic/result.json",
+      "sha256": "fb36bd02167377d077468be6064fe5edca7ed46a675300e346efb4fdf09b7ef8"
+    },
+    {
+      "path": "results/inference/original/seed_0/result.json",
+      "sha256": "fcf8e1e480db3663e3862ea632b8d779479894c62f55740b5f93695d0498e1b9"
+    },
+    {
+      "path": "results/inference/original/seed_1/result.json",
+      "sha256": "85672d4a18e7499ec7fc91afc593d3b5eef0f415bfb7461cec733ad36b9122ae"
+    },
+    {
+      "path": "results/inference/original/seed_2/result.json",
+      "sha256": "d01ed24b8232aa3d2929941f0d4b2d0fea05a018ed3d39da4743f2c795a7a7af"
+    },
+    {
+      "path": "results/inference/original/seed_3/result.json",
+      "sha256": "e82cc1d0f37d8e582131d1f0f4a276c54fe157e374924270ab4739b4cd748fae"
+    },
+    {
+      "path": "results/inference/original/seed_4/result.json",
+      "sha256": "2f946f48c4ef08849799dbddccab60f24aaedd63ca655fb78a8accc20878abc3"
+    },
+    {
+      "path": "results/inference/no_distance/seed_0/result.json",
+      "sha256": "fc767b6fac13f3a79bc37079b8312ca342bba492fcafdc4cc08bb728af68c8c9"
+    },
+    {
+      "path": "results/inference/no_distance/seed_1/result.json",
+      "sha256": "10d2abe1f7f94af793691383f5fb81acbd96eb587055efce34f0964f1dc81816"
+    },
+    {
+      "path": "results/inference/no_distance/seed_2/result.json",
+      "sha256": "642b7c3cc3732fa7d414719f47fc5a93101e0d5b0123e66ae58a082c960f6674"
+    },
+    {
+      "path": "results/inference/no_distance/seed_3/result.json",
+      "sha256": "5f5da9aebf593e79e273f89419ce702d7f72e43937277eeeb1ca4130d7f12ab1"
+    },
+    {
+      "path": "results/inference/no_distance/seed_4/result.json",
+      "sha256": "0262edb7e5bb87b3f11d034cd56b5421fc6fe79a1931295c79d664029baa7c1f"
+    },
+    {
+      "path": "results/inference/no_attention/seed_0/result.json",
+      "sha256": "7acf33bd3069a89cbb88bd4e9a217bcba7af5706ab4a265d2c12e779d94c3cb0"
+    },
+    {
+      "path": "results/inference/no_attention/seed_1/result.json",
+      "sha256": "00c2fa74fc583209d61da2b0152187fc6f231017e94eb39f7a273d2a9ec674d2"
+    },
+    {
+      "path": "results/inference/no_attention/seed_2/result.json",
+      "sha256": "a876f265917001230d7e853bb0996635e8d13d79cae607ce08222a5ed94c5971"
+    },
+    {
+      "path": "results/inference/no_attention/seed_3/result.json",
+      "sha256": "769507fccc0cc4abfd63727d107af71b94fcba34a70032132a220d2ab02d8803"
+    },
+    {
+      "path": "results/inference/no_attention/seed_4/result.json",
+      "sha256": "ed63dc5743812d7c25579a09ed07f0d67fe9fff8d5b25a89176bc35493563b4f"
+    },
+    {
+      "path": "results/inference/no_peer/seed_0/result.json",
+      "sha256": "2815eef972a097ad38faafb58def95ae169752f0d61859c09ce42fe14d09f173"
+    },
+    {
+      "path": "results/inference/no_peer/seed_1/result.json",
+      "sha256": "e7961de9e3c22651ef660ea1cc3a7e142c5911d51cf18592c87f97ffb27772ff"
+    },
+    {
+      "path": "results/inference/no_peer/seed_2/result.json",
+      "sha256": "03c2cf3cc378c15c8da1c96b9a03bd029b9724fe5ed9963be2ce674689186c3e"
+    },
+    {
+      "path": "results/inference/no_peer/seed_3/result.json",
+      "sha256": "4697523bdac526e60fa420bb93203aa7aae3e47bcaf74c73312035aec50d3689"
+    },
+    {
+      "path": "results/inference/no_peer/seed_4/result.json",
+      "sha256": "259e622fc32467f9afbcb6bef250e4ed2933ecab8a4a15c582eb8901639395d7"
+    },
+    {
+      "path": "analyze_inference.py",
+      "sha256": "305fe836e9b59bd21301af75d8eac8eb010a87018f49dd4173eaa870c7c4ee3d"
+    }
+  ]
+}

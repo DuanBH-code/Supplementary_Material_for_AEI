@@ -1,0 +1,8 @@
+{
+  "trial_id": "trial_0029",
+  "git_commit": "3a8d7cd992ba5dae474130407aa7235c7937c917",
+  "mean_rescue_ratio": 0.4851,
+  "std_rescue_ratio": 0.0252,
+  "mean_delta_vs_heuristic": 0.0358,
+  "updated_at": "2026-07-28T05:21:12Z"
+}

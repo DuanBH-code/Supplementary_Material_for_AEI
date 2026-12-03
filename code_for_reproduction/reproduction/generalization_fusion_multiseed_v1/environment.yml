@@ -1,0 +1,9 @@
+name: generalization-fusion-multiseed-v1
+channels:
+  - pytorch
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - -r requirements.txt

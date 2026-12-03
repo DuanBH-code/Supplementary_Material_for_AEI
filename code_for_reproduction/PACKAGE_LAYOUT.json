@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "layout": "separate_code_and_data",
+  "code_package": "code_for_reproduction",
+  "data_package": "paper_training_data",
+  "default_data_directory": "../paper_training_data",
+  "data_manifest_sha256": "13afe7ab82737d53598cbdf525ca28e69a6eab3372232c67bc47d459cdef22fe",
+  "data_files": 1146,
+  "data_bytes": 168455006,
+  "stored_data_bytes": 47307983,
+  "data_distribution": "compact_review"
+}

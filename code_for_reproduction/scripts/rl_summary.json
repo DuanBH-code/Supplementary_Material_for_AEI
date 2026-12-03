@@ -1,0 +1,92 @@
+{
+  "rl_code_hash": "sha256:a5cfc897dbc98b39e40cda34c17c5d9da9c15fe26b67b20bde76e8f788d08c39",
+  "generated_at_trial_id": "trial_0000",
+  "rl_code_fingerprint": {
+    "algorithm_family": "MaskablePPO",
+    "algorithm_variant": "baseline masked multidiscrete PPO with shared feature extractor and per-unit categorical branches",
+    "implementation_framework": "sb3_contrib (MaskablePPO) + stable-baselines3",
+    "policy_or_model_class": "MaskablePPO with MultiInputPolicy",
+    "actor_architecture": "Linear(256,256)->ReLU->Linear(256,128) shared MLP head for per-unit categorical action branches (independent given shared features)",
+    "critic_architecture": "Linear(256,256)->ReLU->Linear(256,128) shared MLP value head",
+    "feature_extractor": "QuakeFeatureExtractor: per-block linear encoders (buildings->128, units->64, unit-to-building dist slice->64, roads->64, scalars->32) concatenated and fused via Linear+ReLU+LayerNorm to features_dim=256",
+    "observation_processing": "Dict observation with keys buildings(36,18), units(12,17), roads(160,10), node_to_node_dists(48,48), global(8), resources(5), time(1), rescued(1), dead(1); only unit-to-building distance sub-matrix used; fast_observations flag controls env observation mode",
+    "action_space_handling": "MultiDiscrete([37]*12): one sub-action per unit (0=no-op, 1-36=building index); branches treated as conditionally independent given shared features",
+    "action_mask_usage": "ActionMasker wrapper exposes env.action_masks() for MaskablePPO training; evaluation uses get_action_masks() and passes to model.predict(action_masks=); masks are mandatory in both training and evaluation",
+    "action_filtering_or_candidate_generation": "None (params heuristic_filter_k, local_filter_k, use_heuristic_obs, heuristic_prior_config accepted for interface compat but are no-ops); action_filter_mode must be 'none' or 'native'",
+    "reward_design": "Env emits objective reward only (+14/rescue, -3/death, terminal bonus); RewardShapingWrapper adds dense training-time shaping from info['step_facts']: per_scan=0.02, per_search=0.05, per_discovery=0.05, per_triage=0.05, per_clearance=0.10, invalid_assignment=-0.10, step_penalty=-0.001; shaping disabled for evaluation",
+    "training_objective": "Standard PPO clipped surrogate with GAE(lambda); maximize expected shaped reward during training, optimize mean_rescue_ratio at evaluation",
+    "rollout_or_replay_regime": "On-policy rollout: n_steps=512 per env, n_envs=4 (SubprocVecEnv with DummyVecEnv fallback), VecMonitor wrapper, n_epochs=8 per update, batch_size=256",
+    "optimization_hyperparameters": "lr=3e-4, gamma=0.998, gae_lambda=0.95, ent_coef=0.01, vf_coef=0.5, max_grad_norm=0.5, clip_range=0.2, features_dim=256, total_timesteps=262144, seed=42",
+    "schedules_and_callbacks": "EpisodeMetricsCallback logs per-episode reward/rescued/dead/ratio/steps/metrics to CSV every 10 episodes; no LR schedule or clip range schedule; single flat training run to budget",
+    "exploration_strategy": "Standard MaskablePPO stochastic sampling with entropy bonus (ent_coef=0.01); no explicit exploration bonuses or noise injection",
+    "imitation_or_auxiliary_losses": "None",
+    "normalization_or_scaling": "Env observations normalized by default (controlled by EnvConfig.normalize_observations); no additional normalization wrappers in rl.py",
+    "evaluation_entrypoints": "RLTrainer.evaluate(n_episodes=20, seed=1000, deterministic=True): manual episode loop, uses get_action_masks + model.predict per step, unwraps env for final stats, returns dict with mean_rescue_ratio and episode_rescue_ratios",
+    "checkpointing_and_loading": "model.save('final_model.zip') at end of training; no intermediate checkpointing, no resume-from-checkpoint, no best-model selection",
+    "public_interfaces": [
+      "TrainConfig dataclass",
+      "RLTrainer(env_cfg, train_cfg, output_dir) class with .train() .evaluate() .save_results() .model .eval_env .train_cfg .output_dir",
+      "make_env(cfg, use_reward_shaping, fast_observations, ...) factory function",
+      "QuakeFeatureExtractor class",
+      "RewardShaperConfig dataclass",
+      "RewardShapingWrapper class",
+      "EVAL_ENV_SEED_OFFSET constant"
+    ],
+    "compatibility_contracts": [
+      "Dict observation space must be supported by feature extractor",
+      "MultiDiscrete action space with 37 options x 12 units",
+      "Action masks must be respected in training and evaluation",
+      "make_env must return an ActionMasker-wrapped env exposing action_masks()",
+      "RLTrainer.evaluate must return dict containing mean_rescue_ratio and episode_rescue_ratios",
+      "Scripts/eval_diagnostics.py, tests/test.py, scripts/main.py depend on TrainConfig, RLTrainer, make_env imports",
+      "Env observation keys (buildings, units, roads, node_to_node_dists, global, resources, time, rescued, dead) must be handled"
+    ],
+    "modifiable_regions": [
+      "TrainConfig default values (hyperparameter tuning)",
+      "RewardShaperConfig default values (shaping weight tuning)",
+      "QuakeFeatureExtractor architecture (encoder widths, combine layer, feature_dim)",
+      "net_arch in policy_kwargs (actor/critic head sizes)",
+      "RewardShapingWrapper.step logic (additional shaping terms)",
+      "make_env function (new wrappers, filter logic, observation augmentation)",
+      "EpisodeMetricsCallback (additional logged metrics)",
+      "RLTrainer.train (schedules, curriculum, multiple phases)",
+      "RLTrainer.evaluate (evaluation protocol details)",
+      "Exploration strategy changes (noise, temperature, etc.)"
+    ],
+    "forbidden_or_high_risk_regions": [
+      "TrainConfig/RLTrainer/make_env public interface signatures (breaking change for downstream)",
+      "QuakeRescueEnv import and EnvConfig usage",
+      "Action mask contract (must always pass masks to predict)",
+      "MultiDiscrete action space structure (37*12)",
+      "MaskablePPO integration with action_masks",
+      "Info dict key 'step_facts' contract for reward shaping",
+      "Evaluation returning mean_rescue_ratio and episode_rescue_ratios"
+    ],
+    "known_failure_modes": [
+      "Independent per-unit action branches ignore inter-unit coordination",
+      "No candidate filtering means policy must search over all 37 options per unit",
+      "Shaping weights are static; may not be well-calibrated to objective scale",
+      "No intermediate checkpointing; single final_model.zip with no best-model selection",
+      "No learning rate or clip range schedule; flat training may underfit or overshoot",
+      "SubprocVecEnv fallback to DummyVecEnv on some platforms may affect reproducibility",
+      "Feature extractor uses only unit-to-building distance sub-matrix; ignores unit-to-unit and building-to-building distances",
+      "Fast_observations mode may discard useful road/distance information"
+    ]
+  },
+  "implementation_summary": "The file implements a baseline MaskablePPO agent for earthquake-rescue dispatch. RLTrainer constructs a MaskablePPO (sb3_contrib) with MultiInputPolicy over a Dict observation space. A custom QuakeFeatureExtractor processes observation blocks (buildings, units, distance sub-matrix, roads, scalars) through per-block linear encoders that are concatenated and fused into a 256-dim shared feature vector. The actor and critic each have [256, 128] MLP heads; the action space is MultiDiscrete([37]*12) with per-unit categorical branches treated as conditionally independent. Action masks from the environment are enforced via ActionMasker during training and get_action_masks() during evaluation. A RewardShapingWrapper adds dense training-time shaping from info['step_facts'] (scan/search/discovery/triage/clearance progress, invalid assignment penalty, step penalty) that is disabled for evaluation. Training uses 4 SubprocVecEnv instances with VecMonitor, standard PPO hyperparameters (lr=3e-4, gamma=0.998, clip=0.2, 512 steps, 8 epochs, batch 256), and an EpisodeMetricsCallback that logs per-episode metrics to CSV. Evaluation is a manual loop that runs deterministic episodes and returns mean_rescue_ratio. The file exposes TrainConfig, RewardShaperConfig, make_env, RLTrainer, QuakeFeatureExtractor, and RewardShapingWrapper as public interface; downstream code (eval_diagnostics, tests, main) depends on these signatures.",
+  "known_constraints": [
+    "TrainConfig, make_env, RLTrainer public signatures must not change",
+    "Action masks must be passed to model.predict in both training and evaluation",
+    "MultiDiscrete([37]*12) action space structure is fixed",
+    "Dict observation keys are fixed by the frozen environment",
+    "Reward shaping must be disabled during evaluation",
+    "mean_rescue_ratio is the only evaluation success metric",
+    "Environment, heuristic, eval_diagnostics, and main scripts are read-only"
+  ],
+  "summarizer_confidence": 0.97,
+  "generated_from_files": [
+    "scripts/rl.py",
+    "scripts/env_summary.json"
+  ],
+  "written_at": "2026-07-25T08:59:49Z"
+}

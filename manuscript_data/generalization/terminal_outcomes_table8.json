@@ -1,0 +1,517 @@
+{
+  "description": "Post-hoc descriptive three-category terminal survivor outcomes across ten operating conditions (Manuscript Table 8), recomputed directly from archived episode evaluation logs.",
+  "models": 5,
+  "model_seeds": [
+    20261002,
+    20261003,
+    20261004,
+    20261005,
+    20261006
+  ],
+  "unique_scenarios": 1000,
+  "hybrid_model_scenario_records": 5000,
+  "heuristic_scenario_records": 1000,
+  "overall_equal_condition_weight": {
+    "hybrid": {
+      "rescue_ratio": 0.498618,
+      "death_ratio": 0.46782700000000005,
+      "alive_ratio": 0.532173,
+      "alive_unrescued_ratio": 0.03355499999999999
+    },
+    "calibrated_heuristic_H1": {
+      "rescue_ratio": 0.483765,
+      "death_ratio": 0.47125000000000006,
+      "alive_ratio": 0.52875,
+      "alive_unrescued_ratio": 0.04498500000000002
+    },
+    "hybrid_minus_H1_pp": {
+      "rescue_ratio": 1.4853000000000005,
+      "death_ratio": -0.34230000000000094,
+      "alive_unrescued_ratio": -1.1430000000000031
+    }
+  },
+  "conditions": [
+    {
+      "cell_in_raw_logs": "T0",
+      "manuscript_condition": "T0",
+      "unique_scenarios": 100,
+      "hybrid_model_scenario_records": 500,
+      "heuristic_scenario_records": 100,
+      "hybrid": {
+        "rescue_ratio": 0.50512,
+        "death_ratio": 0.46984000000000004,
+        "alive_ratio": 0.53016,
+        "alive_unrescued_ratio": 0.02503999999999995
+      },
+      "calibrated_heuristic_H1": {
+        "rescue_ratio": 0.49160000000000004,
+        "death_ratio": 0.47259999999999996,
+        "alive_ratio": 0.5274,
+        "alive_unrescued_ratio": 0.03579999999999994
+      },
+      "hybrid_minus_H1_pp": {
+        "rescue_ratio": 1.3519999999999976,
+        "death_ratio": -0.2759999999999929,
+        "alive_unrescued_ratio": -1.0759999999999992
+      }
+    },
+    {
+      "cell_in_raw_logs": "T1",
+      "manuscript_condition": "T1",
+      "unique_scenarios": 100,
+      "hybrid_model_scenario_records": 500,
+      "heuristic_scenario_records": 100,
+      "hybrid": {
+        "rescue_ratio": 0.5332,
+        "death_ratio": 0.45583999999999997,
+        "alive_ratio": 0.54416,
+        "alive_unrescued_ratio": 0.01095999999999997
+      },
+      "calibrated_heuristic_H1": {
+        "rescue_ratio": 0.5249,
+        "death_ratio": 0.4576,
+        "alive_ratio": 0.5424,
+        "alive_unrescued_ratio": 0.01749999999999996
+      },
+      "hybrid_minus_H1_pp": {
+        "rescue_ratio": 0.8299999999999974,
+        "death_ratio": -0.17600000000000393,
+        "alive_unrescued_ratio": -0.653999999999999
+      }
+    },
+    {
+      "cell_in_raw_logs": "T2",
+      "manuscript_condition": "T2",
+      "unique_scenarios": 100,
+      "hybrid_model_scenario_records": 500,
+      "heuristic_scenario_records": 100,
+      "hybrid": {
+        "rescue_ratio": 0.48106,
+        "death_ratio": 0.48044,
+        "alive_ratio": 0.51956,
+        "alive_unrescued_ratio": 0.038500000000000034
+      },
+      "calibrated_heuristic_H1": {
+        "rescue_ratio": 0.46759999999999996,
+        "death_ratio": 0.48160000000000003,
+        "alive_ratio": 0.5184000000000001,
+        "alive_unrescued_ratio": 0.05080000000000012
+      },
+      "hybrid_minus_H1_pp": {
+        "rescue_ratio": 1.3460000000000027,
+        "death_ratio": -0.11600000000000499,
+        "alive_unrescued_ratio": -1.2300000000000089
+      }
+    },
+    {
+      "cell_in_raw_logs": "T3",
+      "manuscript_condition": "T3",
+      "unique_scenarios": 100,
+      "hybrid_model_scenario_records": 500,
+      "heuristic_scenario_records": 100,
+      "hybrid": {
+        "rescue_ratio": 0.47314,
+        "death_ratio": 0.48092,
+        "alive_ratio": 0.51908,
+        "alive_unrescued_ratio": 0.04593999999999998
+      },
+      "calibrated_heuristic_H1": {
+        "rescue_ratio": 0.45630000000000004,
+        "death_ratio": 0.4832,
+        "alive_ratio": 0.5168,
+        "alive_unrescued_ratio": 0.0605
+      },
+      "hybrid_minus_H1_pp": {
+        "rescue_ratio": 1.6839999999999966,
+        "death_ratio": -0.22800000000000042,
+        "alive_unrescued_ratio": -1.4560000000000017
+      }
+    },
+    {
+      "cell_in_raw_logs": "T4",
+      "manuscript_condition": "T4",
+      "unique_scenarios": 100,
+      "hybrid_model_scenario_records": 500,
+      "heuristic_scenario_records": 100,
+      "hybrid": {
+        "rescue_ratio": 0.51956,
+        "death_ratio": 0.47124,
+        "alive_ratio": 0.52876,
+        "alive_unrescued_ratio": 0.009199999999999986
+      },
+      "calibrated_heuristic_H1": {
+        "rescue_ratio": 0.5122,
+        "death_ratio": 0.4721,
+        "alive_ratio": 0.5279,
+        "alive_unrescued_ratio": 0.015700000000000047
+      },
+      "hybrid_minus_H1_pp": {
+        "rescue_ratio": 0.7360000000000033,
+        "death_ratio": -0.08600000000000274,
+        "alive_unrescued_ratio": -0.6500000000000061
+      }
+    },
+    {
+      "cell_in_raw_logs": "T5",
+      "manuscript_condition": "T5",
+      "unique_scenarios": 100,
+      "hybrid_model_scenario_records": 500,
+      "heuristic_scenario_records": 100,
+      "hybrid": {
+        "rescue_ratio": 0.42304,
+        "death_ratio": 0.50398,
+        "alive_ratio": 0.49601999999999996,
+        "alive_unrescued_ratio": 0.07297999999999993
+      },
+      "calibrated_heuristic_H1": {
+        "rescue_ratio": 0.4023,
+        "death_ratio": 0.507,
+        "alive_ratio": 0.493,
+        "alive_unrescued_ratio": 0.0907
+      },
+      "hybrid_minus_H1_pp": {
+        "rescue_ratio": 2.0740000000000034,
+        "death_ratio": -0.30200000000000227,
+        "alive_unrescued_ratio": -1.772000000000007
+      }
+    },
+    {
+      "cell_in_raw_logs": "T6",
+      "manuscript_condition": "T6",
+      "unique_scenarios": 100,
+      "hybrid_model_scenario_records": 500,
+      "heuristic_scenario_records": 100,
+      "hybrid": {
+        "rescue_ratio": 0.5835199999999999,
+        "death_ratio": 0.40736,
+        "alive_ratio": 0.59264,
+        "alive_unrescued_ratio": 0.009120000000000017
+      },
+      "calibrated_heuristic_H1": {
+        "rescue_ratio": 0.5661999999999999,
+        "death_ratio": 0.4193,
+        "alive_ratio": 0.5807,
+        "alive_unrescued_ratio": 0.014500000000000068
+      },
+      "hybrid_minus_H1_pp": {
+        "rescue_ratio": 1.7320000000000002,
+        "death_ratio": -1.1940000000000006,
+        "alive_unrescued_ratio": -0.5380000000000051
+      }
+    },
+    {
+      "cell_in_raw_logs": "T7",
+      "manuscript_condition": "T7",
+      "unique_scenarios": 100,
+      "hybrid_model_scenario_records": 500,
+      "heuristic_scenario_records": 100,
+      "hybrid": {
+        "rescue_ratio": 0.48346,
+        "death_ratio": 0.46734000000000003,
+        "alive_ratio": 0.53266,
+        "alive_unrescued_ratio": 0.04920000000000002
+      },
+      "calibrated_heuristic_H1": {
+        "rescue_ratio": 0.46409999999999996,
+        "death_ratio": 0.47490000000000004,
+        "alive_ratio": 0.5251,
+        "alive_unrescued_ratio": 0.061000000000000054
+      },
+      "hybrid_minus_H1_pp": {
+        "rescue_ratio": 1.9360000000000044,
+        "death_ratio": -0.7560000000000011,
+        "alive_unrescued_ratio": -1.1800000000000033
+      }
+    },
+    {
+      "cell_in_raw_logs": "T8",
+      "manuscript_condition": "T8",
+      "unique_scenarios": 100,
+      "hybrid_model_scenario_records": 500,
+      "heuristic_scenario_records": 100,
+      "hybrid": {
+        "rescue_ratio": 0.5029399999999999,
+        "death_ratio": 0.46496,
+        "alive_ratio": 0.53504,
+        "alive_unrescued_ratio": 0.03210000000000002
+      },
+      "calibrated_heuristic_H1": {
+        "rescue_ratio": 0.4928,
+        "death_ratio": 0.4644,
+        "alive_ratio": 0.5356000000000001,
+        "alive_unrescued_ratio": 0.04280000000000006
+      },
+      "hybrid_minus_H1_pp": {
+        "rescue_ratio": 1.0139999999999927,
+        "death_ratio": 0.056000000000000494,
+        "alive_unrescued_ratio": -1.0700000000000043
+      }
+    },
+    {
+      "cell_in_raw_logs": "T9_load",
+      "manuscript_condition": "T9",
+      "unique_scenarios": 100,
+      "hybrid_model_scenario_records": 500,
+      "heuristic_scenario_records": 100,
+      "hybrid": {
+        "rescue_ratio": 0.48114,
+        "death_ratio": 0.47635,
+        "alive_ratio": 0.52365,
+        "alive_unrescued_ratio": 0.04250999999999994
+      },
+      "calibrated_heuristic_H1": {
+        "rescue_ratio": 0.45965000000000006,
+        "death_ratio": 0.47979999999999995,
+        "alive_ratio": 0.5202,
+        "alive_unrescued_ratio": 0.06054999999999994
+      },
+      "hybrid_minus_H1_pp": {
+        "rescue_ratio": 2.1489999999999956,
+        "death_ratio": -0.3449999999999953,
+        "alive_unrescued_ratio": -1.804
+      }
+    }
+  ],
+  "source_log_sha256": [
+    {
+      "path": "reproduction/generalization_fusion_multiseed_v1/baselines/H1/T0.json",
+      "sha256": "7804b2c835a210a9440ba1b93378ac35d3d9bf4e9534335884b659e2dc54f464"
+    },
+    {
+      "path": "reproduction/generalization_fusion_multiseed_v1/runs/seed_20261002/test/FUSION/T0.json",
+      "sha256": "9457d19f24ad343b7cca7e564f27981f6c061d8515e200e0b74e8d0bd16aacb7"
+    },
+    {
+      "path": "reproduction/generalization_fusion_multiseed_v1/runs/seed_20261003/test/FUSION/T0.json",
+      "sha256": "1e62fc1efb2e578b696f323ac48b5d3ad94d8a495d03c97b2050438699239324"
+    },
+    {
+      "path": "reproduction/generalization_fusion_multiseed_v1/runs/seed_20261004/test/FUSION/T0.json",
+      "sha256": "9ce1072bf358eeca29117a03ea3fed9a828df73b36b4d2e55becaa5a036421e7"
+    },
+    {
+      "path": "reproduction/generalization_fusion_multiseed_v1/runs/seed_20261005/test/FUSION/T0.json",
+      "sha256": "d4cfb169a451514d3c94a08932b467e7d92ced3a1c3e7e220c020eb9f30d07c0"
+    },
+    {
+      "path": "reproduction/generalization_fusion_multiseed_v1/runs/seed_20261006/test/FUSION/T0.json",
+      "sha256": "4a99a1fc3c61d95a59bd1548280347390b265451db487e5f866788416c2448bf"
+    },
+    {
+      "path": "reproduction/generalization_fusion_multiseed_v1/baselines/H1/T1.json",
+      "sha256": "a0873f4c30f7d7776d8964df088a9be1ced653c37e3ce3c80443f27c04c63b12"
+    },
+    {
+      "path": "reproduction/generalization_fusion_multiseed_v1/runs/seed_20261002/test/FUSION/T1.json",
+      "sha256": "4eac6d5c81edba913b408981c80333c91c830b75ec9c92abb283a6db23059a6c"
+    },
+    {
+      "path": "reproduction/generalization_fusion_multiseed_v1/runs/seed_20261003/test/FUSION/T1.json",
+      "sha256": "5a0a02ae9ac796eba5486f07aa6a0598c26409b2d2b0bfd78c9b2b207af25507"
+    },
+    {
+      "path": "reproduction/generalization_fusion_multiseed_v1/runs/seed_20261004/test/FUSION/T1.json",
+      "sha256": "77a578e2461c9dda1d14f6fc2a4510755c31ecab4a9ce76e5de2052a39c9277b"
+    },
+    {
+      "path": "reproduction/generalization_fusion_multiseed_v1/runs/seed_20261005/test/FUSION/T1.json",
+      "sha256": "0d4c335419ee5d6386bd500f6bcb111a292ef3e1ad7d350ac4eb2174c4eff290"
+    },
+    {
+      "path": "reproduction/generalization_fusion_multiseed_v1/runs/seed_20261006/test/FUSION/T1.json",
+      "sha256": "92d0c210b7198b5a97e5e77164b1b5b7ffb40ff05f31ef8f8088055c359e2dfd"
+    },
+    {
+      "path": "reproduction/generalization_fusion_multiseed_v1/baselines/H1/T2.json",
+      "sha256": "c5dffa8e5f2eadac6e643b32bf4f2d1c0dcfd3f7ce842c5f1742b9d75e2833f7"
+    },
+    {
+      "path": "reproduction/generalization_fusion_multiseed_v1/runs/seed_20261002/test/FUSION/T2.json",
+      "sha256": "d0c77964fcf57e164a7f299ad4a04b1bc92ac6e435d03242b2207e9206e51ecc"
+    },
+    {
+      "path": "reproduction/generalization_fusion_multiseed_v1/runs/seed_20261003/test/FUSION/T2.json",
+      "sha256": "5a0ceb6a5853d1183587c1cb80dffdbf7b11a7e55aa430df9536871d2ecae616"
+    },
+    {
+      "path": "reproduction/generalization_fusion_multiseed_v1/runs/seed_20261004/test/FUSION/T2.json",
+      "sha256": "a4d2a4bfc006422aa5dacbbea2d466300cc1de8c9ceb7a8f48ec7d4b88a44af3"
+    },
+    {
+      "path": "reproduction/generalization_fusion_multiseed_v1/runs/seed_20261005/test/FUSION/T2.json",
+      "sha256": "c6ed4808c26bfb8b22b3b98321d23d6ad8fc9354a7438a8d59e2c2248151ae26"
+    },
+    {
+      "path": "reproduction/generalization_fusion_multiseed_v1/runs/seed_20261006/test/FUSION/T2.json",
+      "sha256": "7496e4008efee91e512638d59b61e90fbbac08ebeb98fb9933a15dfc65ba19dc"
+    },
+    {
+      "path": "reproduction/generalization_fusion_multiseed_v1/baselines/H1/T3.json",
+      "sha256": "9ccd1b20813d1ac5203414fdc682090dc730d904d83e5fe393ce111ec294c2b8"
+    },
+    {
+      "path": "reproduction/generalization_fusion_multiseed_v1/runs/seed_20261002/test/FUSION/T3.json",
+      "sha256": "0f1b36fc9f4cfb5fb4a1be8dd96f55742397cc9ffea212ab360727785d3e2663"
+    },
+    {
+      "path": "reproduction/generalization_fusion_multiseed_v1/runs/seed_20261003/test/FUSION/T3.json",
+      "sha256": "2bc6b5b09af8545bbad703d7b963ca15e51f0f7501571dbc1c68c378aa673710"
+    },
+    {
+      "path": "reproduction/generalization_fusion_multiseed_v1/runs/seed_20261004/test/FUSION/T3.json",
+      "sha256": "5eaec234255ce1420c0d0a710afd7e8f8282aedf7303869843acdbee15c9807c"
+    },
+    {
+      "path": "reproduction/generalization_fusion_multiseed_v1/runs/seed_20261005/test/FUSION/T3.json",
+      "sha256": "7374b704937fdb845e02b5290c7f9db7a6ee3b5645ddbb80787ca59b7d49818f"
+    },
+    {
+      "path": "reproduction/generalization_fusion_multiseed_v1/runs/seed_20261006/test/FUSION/T3.json",
+      "sha256": "df5cbe4c18e7350092a1547a11e59f931620553984acc37326921ab637112a70"
+    },
+    {
+      "path": "reproduction/generalization_fusion_multiseed_v1/baselines/H1/T4.json",
+      "sha256": "94a02045d38d3edfd53b65e8432fc811288f528c2936a2fa47943953a28c4065"
+    },
+    {
+      "path": "reproduction/generalization_fusion_multiseed_v1/runs/seed_20261002/test/FUSION/T4.json",
+      "sha256": "4f6f32f832a8b25f7157ffe2e52beb36e02ba77f8343215994fe617edabb0c3b"
+    },
+    {
+      "path": "reproduction/generalization_fusion_multiseed_v1/runs/seed_20261003/test/FUSION/T4.json",
+      "sha256": "3cfdad1b0829a2157bbf05e45d4a9bee44af9e505ac0687d2b45b813c870507f"
+    },
+    {
+      "path": "reproduction/generalization_fusion_multiseed_v1/runs/seed_20261004/test/FUSION/T4.json",
+      "sha256": "deedb909207bd9b2ebf04702d48bcf03808153aa446a4c9330b32a71c6443b4e"
+    },
+    {
+      "path": "reproduction/generalization_fusion_multiseed_v1/runs/seed_20261005/test/FUSION/T4.json",
+      "sha256": "8df28b4f2a45b0b149cd379ea74b48fd328e55118df01efaa18c8ef4842aff27"
+    },
+    {
+      "path": "reproduction/generalization_fusion_multiseed_v1/runs/seed_20261006/test/FUSION/T4.json",
+      "sha256": "0d86f610b59ef87cb86c8bb487e781139598a54337654e363ef663fd5cf95aaf"
+    },
+    {
+      "path": "reproduction/generalization_fusion_multiseed_v1/baselines/H1/T5.json",
+      "sha256": "0e017987e5f62b6d2a6446e11f79c0af4df2daf680c93eb8003157b5f813c3be"
+    },
+    {
+      "path": "reproduction/generalization_fusion_multiseed_v1/runs/seed_20261002/test/FUSION/T5.json",
+      "sha256": "687188606bd9aee11d073567deba8f3828ec1ca638da66a2fb7dae595eb544eb"
+    },
+    {
+      "path": "reproduction/generalization_fusion_multiseed_v1/runs/seed_20261003/test/FUSION/T5.json",
+      "sha256": "4521b4fc1f2976c5d06c48b8e7c43d0cb96fa8b2d66b945ac6a446e47200cc3a"
+    },
+    {
+      "path": "reproduction/generalization_fusion_multiseed_v1/runs/seed_20261004/test/FUSION/T5.json",
+      "sha256": "d2ada9eddbe5c7ef03e011f3c17e1665b62bae38994db0487348fdbfaf8a83bb"
+    },
+    {
+      "path": "reproduction/generalization_fusion_multiseed_v1/runs/seed_20261005/test/FUSION/T5.json",
+      "sha256": "03a913c5e7430ad032c7834ad29629f296f19336f515565a01d2457571314fec"
+    },
+    {
+      "path": "reproduction/generalization_fusion_multiseed_v1/runs/seed_20261006/test/FUSION/T5.json",
+      "sha256": "628e9fbd26ea44cbe522737cdd1c9bd6adc6bedafdf06f567895328ebd6e0d51"
+    },
+    {
+      "path": "reproduction/generalization_fusion_multiseed_v1/baselines/H1/T6.json",
+      "sha256": "07adcb59fde76d2462a80348724688fda28092c6671069ccdb362be999441cf4"
+    },
+    {
+      "path": "reproduction/generalization_fusion_multiseed_v1/runs/seed_20261002/test/FUSION/T6.json",
+      "sha256": "28001e698c1f9551229104ace47b6e2c3ff538eed30e7e8d060e1fe74f2d9b91"
+    },
+    {
+      "path": "reproduction/generalization_fusion_multiseed_v1/runs/seed_20261003/test/FUSION/T6.json",
+      "sha256": "e5502eb07cf719e39d6563031cd2e161be7d39e4be921386cb1b97bc2ca848da"
+    },
+    {
+      "path": "reproduction/generalization_fusion_multiseed_v1/runs/seed_20261004/test/FUSION/T6.json",
+      "sha256": "39876f26a94f2b77310bcdbdecc864e1f734b89f8b0ddff552b2d8951dc31609"
+    },
+    {
+      "path": "reproduction/generalization_fusion_multiseed_v1/runs/seed_20261005/test/FUSION/T6.json",
+      "sha256": "7e0d641153d2837482d48e1b4c6f5898499a018d54c7d816da4685c6fe105ad4"
+    },
+    {
+      "path": "reproduction/generalization_fusion_multiseed_v1/runs/seed_20261006/test/FUSION/T6.json",
+      "sha256": "a3cc6e28790bea2e5ebe0690666426637966949d1f25df574a4ded52207356ce"
+    },
+    {
+      "path": "reproduction/generalization_fusion_multiseed_v1/baselines/H1/T7.json",
+      "sha256": "a3e1797bbfa5f22624a2c27d832973832545177453ccc8ce3b6c2c50f60bac4c"
+    },
+    {
+      "path": "reproduction/generalization_fusion_multiseed_v1/runs/seed_20261002/test/FUSION/T7.json",
+      "sha256": "a42d7102e86ce1fc88c2c3e71a8c5b0327345af834dbf3eaaee81154cf66c97f"
+    },
+    {
+      "path": "reproduction/generalization_fusion_multiseed_v1/runs/seed_20261003/test/FUSION/T7.json",
+      "sha256": "e71adecb34fca21597789e774ade0c8d86ed8a0b5db8bb1162fafb88c12b55e8"
+    },
+    {
+      "path": "reproduction/generalization_fusion_multiseed_v1/runs/seed_20261004/test/FUSION/T7.json",
+      "sha256": "23ac0657d8ab64f135b469d89d815086388d1f32d3745afb6918ff217dae7d22"
+    },
+    {
+      "path": "reproduction/generalization_fusion_multiseed_v1/runs/seed_20261005/test/FUSION/T7.json",
+      "sha256": "4d986cf1d268f157d5d64b91240da524c3517fab2e7c1efd3544cd707cb544b0"
+    },
+    {
+      "path": "reproduction/generalization_fusion_multiseed_v1/runs/seed_20261006/test/FUSION/T7.json",
+      "sha256": "f4a3c900a563b470711116a1f7b65c24a035754397d65d234b83b7dd1acd1782"
+    },
+    {
+      "path": "reproduction/generalization_fusion_multiseed_v1/baselines/H1/T8.json",
+      "sha256": "58e4706f5f5ef968a5785e641f633c6c223eb606fbce94059387439f5805c270"
+    },
+    {
+      "path": "reproduction/generalization_fusion_multiseed_v1/runs/seed_20261002/test/FUSION/T8.json",
+      "sha256": "90231bd3ec2eb55331037fe338d0e3d3b8935d9a896d9bfe128a073336480fe0"
+    },
+    {
+      "path": "reproduction/generalization_fusion_multiseed_v1/runs/seed_20261003/test/FUSION/T8.json",
+      "sha256": "4be8c0c59696399f8cc0bea16369fde2b638cc726e658c3c200ab4cc80f8caa8"
+    },
+    {
+      "path": "reproduction/generalization_fusion_multiseed_v1/runs/seed_20261004/test/FUSION/T8.json",
+      "sha256": "5a738a345ff5519beea3bdeb56f2cbf6c59cf48668ddb91a8ad830e578a566c0"
+    },
+    {
+      "path": "reproduction/generalization_fusion_multiseed_v1/runs/seed_20261005/test/FUSION/T8.json",
+      "sha256": "f225b488a2c31bf52b7937ee58f50fc71e502c4602aa1845968b7449fc2a0afd"
+    },
+    {
+      "path": "reproduction/generalization_fusion_multiseed_v1/runs/seed_20261006/test/FUSION/T8.json",
+      "sha256": "bb69cd882e8e1ffc1e9f0aca7da1bca103f71dc3d95841634022b55b019dc09d"
+    },
+    {
+      "path": "reproduction/generalization_fusion_multiseed_v1/baselines/H1/T9_load.json",
+      "sha256": "cc739bf78371c759d70843a98a1f65bd55477ca444db2261c6c6ca3b75c41c66"
+    },
+    {
+      "path": "reproduction/generalization_fusion_multiseed_v1/runs/seed_20261002/test/FUSION/T9_load.json",
+      "sha256": "d368afb87a911d8d33008b3fd048f5b83c2ba3a761e65efc782338ceab3efff2"
+    },
+    {
+      "path": "reproduction/generalization_fusion_multiseed_v1/runs/seed_20261003/test/FUSION/T9_load.json",
+      "sha256": "78cc72f582935ad742d051ca38aed70ea82f9c5b99141d6cce8c280431df31e1"
+    },
+    {
+      "path": "reproduction/generalization_fusion_multiseed_v1/runs/seed_20261004/test/FUSION/T9_load.json",
+      "sha256": "6fa4ca9683bf421fac00e3756083abdb70bacd8f69276bb4a25635118ba9d463"
+    },
+    {
+      "path": "reproduction/generalization_fusion_multiseed_v1/runs/seed_20261005/test/FUSION/T9_load.json",
+      "sha256": "1bbc335b1540e3675b53875f5caa65b0794c5860606e2db4ea145309eb3e9b98"
+    },
+    {
+      "path": "reproduction/generalization_fusion_multiseed_v1/runs/seed_20261006/test/FUSION/T9_load.json",
+      "sha256": "7fcb41ed387305e352db4e53025513c31e7e0c646c62a4e97280f0be1091e8d6"
+    }
+  ]
+}

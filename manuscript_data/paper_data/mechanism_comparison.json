@@ -1,0 +1,123 @@
+{
+  "scope_note": "RL diagnostics are recorded for each RL policy while heuristic diagnostics were not persisted. Heuristic comparison therefore uses paired rescue outcomes plus RL-vs-heuristic action agreement, not fabricated heuristic-side backlog or discovery values.",
+  "rl_baseline_to_trial_0029": {
+    "discovery_ratio_delta_pp": 27.339999999999996,
+    "road_restoration_ratio_delta_pp": 1.6500000000000001,
+    "mean_backlog_delta": 0.0671999999999997,
+    "peak_backlog_delta": 16.4,
+    "final_backlog_delta": -5.39,
+    "backlog_curve_delta": [
+      12.267499999999998,
+      6.530999999999999,
+      3.9000000000000004,
+      2.213000000000001,
+      -0.8140000000000001,
+      -2.072,
+      -3.9645,
+      -4.21,
+      -5.006500000000001,
+      -5.097
+    ],
+    "agreement_delta_pp": 8.809999999999999,
+    "type_comparison": [
+      {
+        "unit_type": "drone",
+        "noop_rate_root": 0.2866,
+        "noop_rate_sota": 0.339,
+        "noop_delta_pp": 5.24,
+        "assignable_steps_root": 1286.0,
+        "assignable_steps_sota": 2698.8,
+        "agreement_root": 0.101,
+        "agreement_sota": 0.1336,
+        "agreement_delta_pp": 3.259999999999999
+      },
+      {
+        "unit_type": "search",
+        "noop_rate_root": 0.6078,
+        "noop_rate_sota": 0.3366,
+        "noop_delta_pp": -27.12,
+        "assignable_steps_root": 3351.2,
+        "assignable_steps_sota": 975.0,
+        "agreement_root": 0.0555,
+        "agreement_sota": 0.1234,
+        "agreement_delta_pp": 6.789999999999999
+      },
+      {
+        "unit_type": "rescue",
+        "noop_rate_root": 0.4203,
+        "noop_rate_sota": 0.4295,
+        "noop_delta_pp": 0.9199999999999986,
+        "assignable_steps_root": 1642.2,
+        "assignable_steps_sota": 2807.0,
+        "agreement_root": 0.4294,
+        "agreement_sota": 0.402,
+        "agreement_delta_pp": -2.739999999999998
+      },
+      {
+        "unit_type": "medical",
+        "noop_rate_root": 0.3586,
+        "noop_rate_sota": 0.6321,
+        "noop_delta_pp": 27.35,
+        "assignable_steps_root": 283.4,
+        "assignable_steps_sota": 665.6,
+        "agreement_root": 0.4159,
+        "agreement_sota": 0.2482,
+        "agreement_delta_pp": -16.77
+      },
+      {
+        "unit_type": "clearance",
+        "noop_rate_root": 0.1876,
+        "noop_rate_sota": 0.0,
+        "noop_delta_pp": -18.759999999999998,
+        "assignable_steps_root": 1572.0,
+        "assignable_steps_sota": 564.6,
+        "agreement_root": 0.0714,
+        "agreement_sota": 0.3421,
+        "agreement_delta_pp": 27.07
+      }
+    ],
+    "outcome_delta": {
+      "death_ratio_delta_pp": null,
+      "mean_response_time_hours_delta": null,
+      "mean_travel_distance_delta_m": null,
+      "invalid_assignments_delta": null
+    }
+  },
+  "trial_0029_vs_heuristic": {
+    "paired_group_mean_delta_pp": [
+      3.3000000000000007,
+      3.749999999999999,
+      4.3,
+      3.2999999999999994,
+      3.2499999999999987
+    ],
+    "episode_delta_pp_quantiles": {
+      "0": -8.000000000000007,
+      "0.1": -2.1000000000000014,
+      "0.25": 0.9999999999999996,
+      "0.5": 3.0,
+      "0.75": 7.000000000000001,
+      "0.9": 9.000000000000002,
+      "1": 23.000000000000004
+    },
+    "episode_wins": 76,
+    "episode_ties": 8,
+    "episode_losses": 16,
+    "positive_margin_mean_pp": 5.499999999999999,
+    "negative_margin_mean_pp": -3.750000000000001,
+    "rl_diagnostic_action_agreement": {
+      "drone": 0.1336,
+      "search": 0.1234,
+      "rescue": 0.402,
+      "medical": 0.2482,
+      "clearance": 0.3421
+    },
+    "rl_diagnostic_noop_rate": {
+      "drone": 0.339,
+      "search": 0.3366,
+      "rescue": 0.4295,
+      "medical": 0.6321,
+      "clearance": 0.0
+    }
+  }
+}

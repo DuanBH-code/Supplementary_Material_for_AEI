@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "source_file": "scripts/quake_rescue_env.py",
+  "note": "Canonical environment knowledge for all LLM agents. Agents must rely on this file instead of reading quake_rescue_env.py. The environment and this summary are frozen for the whole optimization session.",
+  "environment_overview": {
+    "env_id": "QuakeRescue-v0",
+    "task": "Post-earthquake urban search-and-rescue dispatch. A central dispatcher assigns 12 heterogeneous emergency units to buildings on a real OpenStreetMap scenario (2km x 2km around HIT first campus, loaded from cache/hit_first_campus_2km_osm_scenario.json). Survivors are initially hidden inside damaged buildings; they must be discovered (drone scan / ground search), rescued (rescue units), and stabilized (medical), while clearance units reopen blocked roads that gate travel times. Survivors have health that decays over time; the objective is to maximize the fraction of survivors rescued before the 72-real-hour episode ends.",
+    "episode": "max_time=240 decision steps, delta_time=1.0 per step, episode_real_hours=72 (0.3 real hours per step). Episode terminates early if all survivors are resolved (rescued or dead).",
+    "units": {
+      "count": 12,
+      "types_in_order": ["drone", "search", "rescue", "medical", "clearance"],
+      "resource_pool": {"drone": 3, "search": 2, "rescue": 4, "medical": 1, "clearance": 2},
+      "roles": {
+        "drone": "fast aerial scan of buildings; discovers approximate survivor presence; ignores road blockage",
+        "search": "ground fine search; confirms and triages survivors in a building",
+        "rescue": "extracts rescuable survivors from a building (the only way to increase rescued_count)",
+        "medical": "stabilizes triaged survivors, slowing/stopping health decay",
+        "clearance": "clears blocked road segments, reducing travel times for ground units"
+      },
+      "unit_states": ["IDLE", "MOVING", "WORKING", "RESTING", "RECHARGING"]
+    },
+    "scenario": "36 active target buildings, 100 survivors, 48 road nodes, up to 160 observed road segments. Road blockages from quake damage; travel uses shortest paths over the (partially blocked) road graph. Scenario geometry is fixed; per-seed randomness affects survivor placement, damage, and blockages."
+  },
+  "observation_contract": {
+    "type": "gymnasium.spaces.Dict",
+    "keys": {
+      "buildings": {"shape": [36, 18], "dtype": "float32", "meaning": "per active building: position, damage level, discovery/scan/search progress, known survivor counts by state (unknown until discovered), triage info, occupancy flags. Values normalized when normalize_observations=true (default)."},
+      "units": {"shape": [12, 17], "dtype": "float32", "meaning": "per unit: type one-hot/index, position, state, battery/fatigue, current target building index, remaining work/travel time"},
+      "roads": {"shape": [160, 10], "dtype": "float32", "meaning": "per observed road segment: endpoints, length, blocked flag, clearing progress, road type index"},
+      "node_to_node_dists": {"shape": [48, 48], "dtype": "float32", "meaning": "current shortest-path distance matrix between road nodes (reflects blockages; updates as roads are cleared)"},
+      "global": {"shape": [8], "dtype": "float32", "meaning": "episode-level aggregates (time progress, discovered/rescued/dead counts, blocked road fraction, etc.)"},
+      "resources": {"shape": [5], "dtype": "float32", "meaning": "available unit counts per type in UNIT_TYPE_ORDER"},
+      "time": {"shape": [1], "dtype": "float32", "meaning": "normalized episode time"},
+      "rescued": {"shape": [1], "dtype": "float32", "meaning": "rescued count (normalized)"},
+      "dead": {"shape": [1], "dtype": "float32", "meaning": "dead count (normalized)"}
+    },
+    "notes": "Observation is a Dict of fixed-shape arrays; wrappers in scripts/rl.py may append derived keys (e.g. heuristic score features). Any RL code must keep accepting the base keys above."
+  },
+  "action_space_contract": {
+    "type": "gymnasium.spaces.MultiDiscrete",
+    "nvec": "[37] * 12 (one sub-action per unit)",
+    "semantics": "Action a_u for unit u: 0 = no-op (keep current activity), 1..36 = assign unit u to active building index a_u-1. For clearance units, assignment targets the blocked road work associated with reaching/serving that building. Assignments to invalid targets are masked out.",
+    "notes": "Number of columns = active_building_count + 1 = 37. The env exposes exactly one decision per unit per step; busy units may have only no-op valid."
+  },
+  "action_mask_contract": {
+    "provider": "env.action_masks() (also exposed via sb3_contrib get_action_masks through the ActionMasker-compatible wrapper in scripts/rl.py)",
+    "shape": "flat bool array of length 444 = 12 units x 37 actions; reshape to (12, 37)",
+    "semantics": "mask[u, a] == True iff action a is currently legal for unit u. Column 0 (no-op) is always legal. A unit with any True in columns 1..36 is 'assignable'.",
+    "hard_rule": "Action masks are part of the task definition. RL code must respect masks during training AND evaluation (MaskablePPO-style). Bypassing or weakening masks is forbidden."
+  },
+  "reward_contract": {
+    "objective_reward": "Emitted by the env (ground truth outcome only): +14.0 per newly rescued survivor, -3.0 per new death, plus terminal bonus (1.4*rescue_ratio + 0.6*alive_ratio - 0.5) * 24.0 at episode end.",
+    "canonical_metric": "mean_rescue_ratio = rescued_count / survivor_count at episode end. This is the ONLY optimization objective for evaluation; reward is a proxy.",
+    "shaping_policy": "The env intentionally emits NO process rewards. All auxiliary shaping (scan/search/discovery/clearance progress, backlog penalties, etc.) is training-time-only and must live in scripts/rl.py wrappers (e.g. RewardShapingWrapper), driven by info['step_facts']. Evaluation always runs WITHOUT shaping.",
+    "step_facts": "info['step_facts'] per step: alive_ratio, cleared_delta, dead_delta, ended, invalid_assignments, new_discoveries, new_scans, new_searches, new_triaged, reopened_delta, rescue_ratio, rescued_delta, travel_distance, working_units. This is the sanctioned interface for external reward shaping."
+  },
+  "diagnostics_guide": {
+    "source": "scripts/eval_diagnostics.py (read-only) produces the 'diagnostics' block in comparison_full.json",
+    "metrics": {
+      "noop_while_assignable_rate_per_type": "fraction of assignable decision points where the policy chose no-op, per unit type. High values (esp. rescue/medical) usually indicate passive policy or over-filtering; compare with heuristic behavior.",
+      "discovery_ratio": "final fraction of survivors discovered. Low values point to weak drone/search dispatch.",
+      "road_restoration_ratio": "final fraction of initially blocked roads reopened; low values with high travel_distance suggest clearance under-use.",
+      "clearance_unlock": "clearance productivity: cleared segments per clearance assignment and per episode.",
+      "discovered_rescuable_unrescued_backlog": "backlog of discovered, still-rescuable, unrescued survivors over time (mean/peak/final + decile curve). A growing backlog with idle rescue units indicates dispatch inefficiency.",
+      "rl_heuristic_exact_action_agreement_when_assignable": "exact action agreement with the heuristic expert at assignable decision points (overall and per type). Very low agreement plus worse metrics = policy diverges harmfully; very high agreement = policy is redundant with the heuristic.",
+      "mean_valid_actions_per_unit": "average branching factor after action filtering (with/without no-op)."
+    },
+    "usage": "Tie every optimization hypothesis to at least one diagnostic that should move. Verify movement in comparison_full.json diagnostics.mean after evaluation."
+  },
+  "public_interfaces": {
+    "env_construction": "from scripts.quake_rescue_env import EnvConfig, QuakeRescueEnv; env = QuakeRescueEnv(EnvConfig(seed=<training_seed>))",
+    "reset": "obs, info = env.reset(seed=<episode_seed>)",
+    "step": "obs, reward, terminated, truncated, info = env.step(action) with action shaped (12,) int",
+    "masks": "flat_mask = env.action_masks()",
+    "heuristic": "from scripts.heuristic import HeuristicPolicy, evaluate_policy, _expert_actions; _expert_actions(obs, action_masks=masks) -> (12,) int actions (used for BC/agreement)",
+    "rl_entrypoints": "scripts/rl.py must keep exposing: TrainConfig, RLTrainer(env_cfg, train_cfg, output_dir), RLTrainer.train(), RLTrainer.evaluate(n_episodes, seed, deterministic), make_env(...). The evaluation harness and tests/test.py depend on these.",
+    "diagnostics": "from scripts.eval_diagnostics import run_diagnostic_rollout(trainer, n_episodes, seed, deterministic)"
+  },
+  "invariants": [
+    "scripts/quake_rescue_env.py, scripts/heuristic.py, scripts/main.py, scripts/eval_diagnostics.py are READ-ONLY for the whole optimization session.",
+    "The evaluation protocol (training seeds 0-4, 20 paired episodes per seed, episode seed base = training_seed*1000) is frozen and owned by agent/config.py.",
+    "mean_rescue_ratio from the canonical evaluation is the only success metric; training reward and shaping are proxies.",
+    "Action masks must be respected in training and evaluation; no-op (column 0) is always legal.",
+    "The env emits objective rewards only; all shaping lives in scripts/rl.py and is disabled during evaluation.",
+    "Observation dict keys/shapes and the MultiDiscrete(37 x 12) action space must keep working after any rl.py edit.",
+    "RLTrainer.evaluate must evaluate the current in-memory model produced by the completed training run, must not select or load an alternative checkpoint, and must return episode_rescue_ratios plus mean_rescue_ratio."
+  ]
+}

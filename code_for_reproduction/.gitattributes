@@ -1,0 +1,10 @@
+* text=auto eol=lf
+# Preserve archived experimental evidence byte for byte in local Git records.
+reproduction/** -text
+*.whl -text
+*.so -text
+*.pyd -text
+*.zip -text
+*.pt -text
+*.png -text
+*.pdf -text

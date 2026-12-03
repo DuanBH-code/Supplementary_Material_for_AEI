@@ -1,0 +1,49 @@
+{
+  "graph_revision": "graph_rev_0050",
+  "sota": {
+    "trial_id": "trial_0029",
+    "git_commit": "3a8d7cd992ba5dae474130407aa7235c7937c917",
+    "mean_rescue_ratio": 0.4851,
+    "std_rescue_ratio": 0.0252,
+    "mean_delta_vs_heuristic": 0.0358,
+    "updated_at": "2026-07-28T05:21:12Z"
+  },
+  "lineage": [
+    "trial_0000",
+    "trial_0002",
+    "trial_0003",
+    "trial_0008",
+    "trial_0010",
+    "trial_0012",
+    "trial_0013",
+    "trial_0015",
+    "trial_0017",
+    "trial_0019",
+    "trial_0024",
+    "trial_0025",
+    "trial_0027",
+    "trial_0029"
+  ],
+  "successful_nodes_including_root": 50,
+  "successful_optimization_rounds": 49,
+  "failed_rounds": 11,
+  "rounds_above_heuristic": 23,
+  "rounds_improving_parent": 14,
+  "failed_status_counts": {
+    "edit_failed": 3,
+    "evaluation_failed": 8
+  },
+  "equal_best_nodes": [
+    "trial_0029",
+    "trial_0060"
+  ],
+  "trial_0060_identical_100_episode_scores_to_0029": true,
+  "relative_gain_vs_root_percent": 62.13235294117647,
+  "relative_gain_vs_heuristic_percent": 7.967950144669467,
+  "checks": {
+    "all_50_means_recomputed": true,
+    "all_population_sds_recomputed": true,
+    "protocol_hashes_match": true
+  },
+  "inference_warning": "Fixed suite used adaptively across rounds; seed 0 training/evaluation initial seeds overlap; no independent held-out confirmation."
+}

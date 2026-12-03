@@ -1,0 +1,119 @@
+[
+  {
+    "trial_id": "trial_0002",
+    "death_ratio": 0.5169999999999999,
+    "discovery_ratio": 0.7289,
+    "mean_response_time_hours": 19.96583293265235,
+    "mean_travel_distance": 14587.374996332366,
+    "invalid_assignments": 2.45,
+    "road_restoration_ratio": 0.11344204622505591
+  },
+  {
+    "trial_id": "trial_0003",
+    "death_ratio": 0.5082,
+    "discovery_ratio": 0.7965000000000001,
+    "mean_response_time_hours": 21.303037559945448,
+    "mean_travel_distance": 15406.756055589141,
+    "invalid_assignments": 2.86,
+    "road_restoration_ratio": 0.12009302434444835
+  },
+  {
+    "trial_id": "trial_0008",
+    "death_ratio": 0.5144000000000001,
+    "discovery_ratio": 0.8009000000000001,
+    "mean_response_time_hours": 22.673992774423585,
+    "mean_travel_distance": 15822.472746255633,
+    "invalid_assignments": 3.06,
+    "road_restoration_ratio": 0.12164937638134457
+  },
+  {
+    "trial_id": "trial_0010",
+    "death_ratio": 0.5104,
+    "discovery_ratio": 0.8044999999999999,
+    "mean_response_time_hours": 22.27558689719032,
+    "mean_travel_distance": 15765.208802803447,
+    "invalid_assignments": 2.73,
+    "road_restoration_ratio": 0.10873269933722059
+  },
+  {
+    "trial_id": "trial_0012",
+    "death_ratio": 0.4940999999999999,
+    "discovery_ratio": 0.9205,
+    "mean_response_time_hours": 22.71083142925704,
+    "mean_travel_distance": 15772.190551704958,
+    "invalid_assignments": 3.54,
+    "road_restoration_ratio": 0.11993755687407136
+  },
+  {
+    "trial_id": "trial_0013",
+    "death_ratio": 0.4973,
+    "discovery_ratio": 0.9303999999999999,
+    "mean_response_time_hours": 22.650063969284844,
+    "mean_travel_distance": 16052.986502673999,
+    "invalid_assignments": 3.78,
+    "road_restoration_ratio": 0.11454574465325791
+  },
+  {
+    "trial_id": "trial_0015",
+    "death_ratio": 0.4911000000000001,
+    "discovery_ratio": 0.9205,
+    "mean_response_time_hours": 21.73818417795344,
+    "mean_travel_distance": 15816.542359532537,
+    "invalid_assignments": 3.82,
+    "road_restoration_ratio": 0.1153949872472702
+  },
+  {
+    "trial_id": "trial_0017",
+    "death_ratio": 0.4902,
+    "discovery_ratio": 0.938,
+    "mean_response_time_hours": 23.26386247067961,
+    "mean_travel_distance": 16211.439619654388,
+    "invalid_assignments": 3.4,
+    "road_restoration_ratio": 0.11608171040696094
+  },
+  {
+    "trial_id": "trial_0019",
+    "death_ratio": 0.49219999999999997,
+    "discovery_ratio": 0.9481999999999999,
+    "mean_response_time_hours": 22.728447053209376,
+    "mean_travel_distance": 16836.96205375553,
+    "invalid_assignments": 3.77,
+    "road_restoration_ratio": 0.11851386884208685
+  },
+  {
+    "trial_id": "trial_0024",
+    "death_ratio": 0.4923,
+    "discovery_ratio": 0.9509999999999998,
+    "mean_response_time_hours": 22.236115460702603,
+    "mean_travel_distance": 16241.60674829471,
+    "invalid_assignments": 3.38,
+    "road_restoration_ratio": 0.1235402919316496
+  },
+  {
+    "trial_id": "trial_0025",
+    "death_ratio": 0.49060000000000004,
+    "discovery_ratio": 0.9443,
+    "mean_response_time_hours": 22.781599761391377,
+    "mean_travel_distance": 16001.320573290868,
+    "invalid_assignments": 3.62,
+    "road_restoration_ratio": 0.11684709144998243
+  },
+  {
+    "trial_id": "trial_0027",
+    "death_ratio": 0.48839999999999995,
+    "discovery_ratio": 0.9348000000000001,
+    "mean_response_time_hours": 22.276013526493053,
+    "mean_travel_distance": 15797.623024184883,
+    "invalid_assignments": 3.89,
+    "road_restoration_ratio": 0.11857222522811821
+  },
+  {
+    "trial_id": "trial_0029",
+    "death_ratio": 0.4899,
+    "discovery_ratio": 0.9625999999999999,
+    "mean_response_time_hours": 22.792057109981844,
+    "mean_travel_distance": 16818.05306899855,
+    "invalid_assignments": 3.59,
+    "road_restoration_ratio": 0.12099039633228767
+  }
+]

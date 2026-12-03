@@ -1,0 +1,362 @@
+{
+  "trial_0029_vs_heuristic": {
+    "mean_delta": 0.0358,
+    "mean_delta_pp": 3.58,
+    "group_deltas": [
+      0.03300000000000001,
+      0.03749999999999999,
+      0.043,
+      0.032999999999999995,
+      0.03249999999999999
+    ],
+    "group_sample_sd": 0.00450832563153994,
+    "group_t95_ci": [
+      0.030202174371137595,
+      0.0413978256288624
+    ],
+    "paired_t_df": 4,
+    "paired_t_statistic": 17.756311353035255,
+    "paired_t_p_two_sided": 5.9103411168463765e-05,
+    "group_sign_flip_p_two_sided": 0.0625,
+    "episode_wins": 76,
+    "episode_ties": 8,
+    "episode_losses": 16,
+    "scope": "Exploratory, conditional on recorded groups; no selection correction; groups mix model and scenario variation."
+  },
+  "trial_0029_vs_trial_0000": {
+    "mean_delta": 0.1859,
+    "mean_delta_pp": 18.59,
+    "group_deltas": [
+      0.24350000000000005,
+      0.19,
+      0.194,
+      0.1665,
+      0.1355
+    ],
+    "group_sample_sd": 0.03973883490994674,
+    "group_t95_ci": [
+      0.13655771936175615,
+      0.23524228063824387
+    ],
+    "paired_t_df": 4,
+    "paired_t_statistic": 10.46042336065479,
+    "paired_t_p_two_sided": 0.0004720050212095878,
+    "group_sign_flip_p_two_sided": 0.0625,
+    "episode_wins": 99,
+    "episode_ties": 0,
+    "episode_losses": 1,
+    "scope": "Exploratory, conditional on recorded groups; no selection correction; groups mix model and scenario variation."
+  },
+  "trial_0002_vs_trial_0000": {
+    "mean_delta": 0.012000000000000002,
+    "mean_delta_pp": 1.2000000000000002,
+    "group_deltas": [
+      0.087,
+      0.003500000000000002,
+      -0.0014999999999999972,
+      -0.0235,
+      -0.005499999999999994
+    ],
+    "group_sample_sd": 0.04314510400960925,
+    "group_t95_ci": [
+      -0.041571722347488765,
+      0.06557172234748877
+    ],
+    "paired_t_df": 4,
+    "paired_t_statistic": 0.6219202930654959,
+    "paired_t_p_two_sided": 0.5676877798506414,
+    "group_sign_flip_p_two_sided": 0.875,
+    "episode_wins": 52,
+    "episode_ties": 8,
+    "episode_losses": 40,
+    "scope": "Exploratory, conditional on recorded groups; no selection correction; groups mix model and scenario variation."
+  },
+  "trial_0003_vs_trial_0002": {
+    "mean_delta": 0.043,
+    "mean_delta_pp": 4.3,
+    "group_deltas": [
+      0.013500000000000007,
+      -0.005499999999999996,
+      0.0595,
+      0.11299999999999999,
+      0.03450000000000001
+    ],
+    "group_sample_sd": 0.04600815145167212,
+    "group_t95_ci": [
+      -0.014126665281447626,
+      0.10012666528144762
+    ],
+    "paired_t_df": 4,
+    "paired_t_statistic": 2.089867121340222,
+    "paired_t_p_two_sided": 0.10484646185093108,
+    "group_sign_flip_p_two_sided": 0.125,
+    "episode_wins": 66,
+    "episode_ties": 8,
+    "episode_losses": 26,
+    "scope": "Exploratory, conditional on recorded groups; no selection correction; groups mix model and scenario variation."
+  },
+  "trial_0008_vs_trial_0003": {
+    "mean_delta": 0.0014000000000000013,
+    "mean_delta_pp": 0.14000000000000012,
+    "group_deltas": [
+      -0.000500000000000006,
+      0.065,
+      0.007000000000000004,
+      -0.02649999999999999,
+      -0.03800000000000001
+    ],
+    "group_sample_sd": 0.040033423535840655,
+    "group_t95_ci": [
+      -0.04830806072929667,
+      0.05110806072929667
+    ],
+    "paired_t_df": 4,
+    "paired_t_statistic": 0.07819703867437357,
+    "paired_t_p_two_sided": 0.9414268133681399,
+    "group_sign_flip_p_two_sided": 0.9375,
+    "episode_wins": 48,
+    "episode_ties": 2,
+    "episode_losses": 50,
+    "scope": "Exploratory, conditional on recorded groups; no selection correction; groups mix model and scenario variation."
+  },
+  "trial_0010_vs_trial_0008": {
+    "mean_delta": 0.001099999999999994,
+    "mean_delta_pp": 0.1099999999999994,
+    "group_deltas": [
+      -0.009000000000000005,
+      -0.029500000000000005,
+      -0.05000000000000001,
+      0.02749999999999999,
+      0.0665
+    ],
+    "group_sample_sd": 0.04643193943827891,
+    "group_t95_ci": [
+      -0.05655286756728855,
+      0.05875286756728854
+    ],
+    "paired_t_df": 4,
+    "paired_t_statistic": 0.05297376773415536,
+    "paired_t_p_two_sided": 0.9602928846099207,
+    "group_sign_flip_p_two_sided": 1.0,
+    "episode_wins": 45,
+    "episode_ties": 4,
+    "episode_losses": 51,
+    "scope": "Exploratory, conditional on recorded groups; no selection correction; groups mix model and scenario variation."
+  },
+  "trial_0012_vs_trial_0010": {
+    "mean_delta": 0.08940000000000001,
+    "mean_delta_pp": 8.940000000000001,
+    "group_deltas": [
+      0.11549999999999998,
+      0.06100000000000001,
+      0.13,
+      0.05500000000000001,
+      0.08550000000000002
+    ],
+    "group_sample_sd": 0.032919219310305635,
+    "group_t95_ci": [
+      0.048525390533419276,
+      0.13027460946658073
+    ],
+    "paired_t_df": 4,
+    "paired_t_statistic": 6.072576488042639,
+    "paired_t_p_two_sided": 0.0037149932145618715,
+    "group_sign_flip_p_two_sided": 0.0625,
+    "episode_wins": 86,
+    "episode_ties": 3,
+    "episode_losses": 11,
+    "scope": "Exploratory, conditional on recorded groups; no selection correction; groups mix model and scenario variation."
+  },
+  "trial_0013_vs_trial_0012": {
+    "mean_delta": 0.005300000000000003,
+    "mean_delta_pp": 0.5300000000000002,
+    "group_deltas": [
+      -0.0405,
+      0.04550000000000002,
+      0.040499999999999994,
+      0.0030000000000000053,
+      -0.022000000000000002
+    ],
+    "group_sample_sd": 0.037760097987161005,
+    "group_t95_ci": [
+      -0.04158535423930433,
+      0.05218535423930433
+    ],
+    "paired_t_df": 4,
+    "paired_t_statistic": 0.31385406586546627,
+    "paired_t_p_two_sided": 0.769318379090127,
+    "group_sign_flip_p_two_sided": 0.75,
+    "episode_wins": 51,
+    "episode_ties": 5,
+    "episode_losses": 44,
+    "scope": "Exploratory, conditional on recorded groups; no selection correction; groups mix model and scenario variation."
+  },
+  "trial_0015_vs_trial_0013": {
+    "mean_delta": 0.0015,
+    "mean_delta_pp": 0.15,
+    "group_deltas": [
+      0.05550000000000001,
+      -0.005500000000000005,
+      -0.012000000000000005,
+      0.0040000000000000036,
+      -0.0345
+    ],
+    "group_sample_sd": 0.03335228627845474,
+    "group_t95_ci": [
+      -0.03991233312974273,
+      0.042912333129742734
+    ],
+    "paired_t_df": 4,
+    "paired_t_statistic": 0.10056587840025837,
+    "paired_t_p_two_sided": 0.9247340880399093,
+    "group_sign_flip_p_two_sided": 0.9375,
+    "episode_wins": 50,
+    "episode_ties": 5,
+    "episode_losses": 45,
+    "scope": "Exploratory, conditional on recorded groups; no selection correction; groups mix model and scenario variation."
+  },
+  "trial_0017_vs_trial_0015": {
+    "mean_delta": 0.0082,
+    "mean_delta_pp": 0.8200000000000001,
+    "group_deltas": [
+      -0.0015000000000000042,
+      0.02399999999999999,
+      -0.017499999999999988,
+      0.008499999999999999,
+      0.027500000000000004
+    ],
+    "group_sample_sd": 0.01855262784621089,
+    "group_t95_ci": [
+      -0.014836130068712748,
+      0.03123613006871275
+    ],
+    "paired_t_df": 4,
+    "paired_t_statistic": 0.9883105276238855,
+    "paired_t_p_two_sided": 0.37894892707953354,
+    "group_sign_flip_p_two_sided": 0.375,
+    "episode_wins": 52,
+    "episode_ties": 5,
+    "episode_losses": 43,
+    "scope": "Exploratory, conditional on recorded groups; no selection correction; groups mix model and scenario variation."
+  },
+  "trial_0019_vs_trial_0017": {
+    "mean_delta": 0.006200000000000004,
+    "mean_delta_pp": 0.6200000000000004,
+    "group_deltas": [
+      0.022500000000000013,
+      -0.02649999999999999,
+      -0.0069999999999999975,
+      0.0,
+      0.041999999999999996
+    ],
+    "group_sample_sd": 0.026595582339930063,
+    "group_t95_ci": [
+      -0.02682277710275504,
+      0.03922277710275505
+    ],
+    "paired_t_df": 4,
+    "paired_t_statistic": 0.5212753487891916,
+    "paired_t_p_two_sided": 0.6297040037456858,
+    "group_sign_flip_p_two_sided": 0.75,
+    "episode_wins": 44,
+    "episode_ties": 7,
+    "episode_losses": 49,
+    "scope": "Exploratory, conditional on recorded groups; no selection correction; groups mix model and scenario variation."
+  },
+  "trial_0024_vs_trial_0019": {
+    "mean_delta": 0.00019999999999999776,
+    "mean_delta_pp": 0.019999999999999775,
+    "group_deltas": [
+      -0.03500000000000001,
+      0.027500000000000004,
+      0.02699999999999999,
+      -0.003500000000000003,
+      -0.01499999999999999
+    ],
+    "group_sample_sd": 0.02714452062571745,
+    "group_t95_ci": [
+      -0.033504374009452935,
+      0.03390437400945293
+    ],
+    "paired_t_df": 4,
+    "paired_t_statistic": 0.016475280653004083,
+    "paired_t_p_two_sided": 0.987644238205097,
+    "group_sign_flip_p_two_sided": 1.0,
+    "episode_wins": 42,
+    "episode_ties": 7,
+    "episode_losses": 51,
+    "scope": "Exploratory, conditional on recorded groups; no selection correction; groups mix model and scenario variation."
+  },
+  "trial_0025_vs_trial_0024": {
+    "mean_delta": 0.0003999999999999986,
+    "mean_delta_pp": 0.03999999999999986,
+    "group_deltas": [
+      -0.013000000000000008,
+      0.007000000000000001,
+      0.014500000000000002,
+      0.007000000000000004,
+      -0.013500000000000007
+    ],
+    "group_sample_sd": 0.012832575735213882,
+    "group_t95_ci": [
+      -0.015533747294638306,
+      0.016333747294638302
+    ],
+    "paired_t_df": 4,
+    "paired_t_statistic": 0.0696997399006588,
+    "paired_t_p_two_sided": 0.9477780347371607,
+    "group_sign_flip_p_two_sided": 0.875,
+    "episode_wins": 53,
+    "episode_ties": 5,
+    "episode_losses": 42,
+    "scope": "Exploratory, conditional on recorded groups; no selection correction; groups mix model and scenario variation."
+  },
+  "trial_0027_vs_trial_0025": {
+    "mean_delta": 0.0009999999999999974,
+    "mean_delta_pp": 0.09999999999999974,
+    "group_deltas": [
+      0.016500000000000008,
+      0.011999999999999992,
+      -0.0019999999999999935,
+      -0.039000000000000014,
+      0.017499999999999998
+    ],
+    "group_sample_sd": 0.023677520985103152,
+    "group_t95_ci": [
+      -0.028399525373916767,
+      0.030399525373916762
+    ],
+    "paired_t_df": 4,
+    "paired_t_statistic": 0.09443843292997688,
+    "paired_t_p_two_sided": 0.92930247110314,
+    "group_sign_flip_p_two_sided": 1.0,
+    "episode_wins": 50,
+    "episode_ties": 5,
+    "episode_losses": 45,
+    "scope": "Exploratory, conditional on recorded groups; no selection correction; groups mix model and scenario variation."
+  },
+  "trial_0029_vs_trial_0027": {
+    "mean_delta": 0.0162,
+    "mean_delta_pp": 1.6199999999999999,
+    "group_deltas": [
+      0.0325,
+      0.011500000000000005,
+      0.005499999999999991,
+      0.041,
+      -0.009499999999999998
+    ],
+    "group_sample_sd": 0.02048047851003487,
+    "group_t95_ci": [
+      -0.009229872831896215,
+      0.04162987283189622
+    ],
+    "paired_t_df": 4,
+    "paired_t_statistic": 1.768723382988717,
+    "paired_t_p_two_sided": 0.15166524808191328,
+    "group_sign_flip_p_two_sided": 0.1875,
+    "episode_wins": 58,
+    "episode_ties": 13,
+    "episode_losses": 29,
+    "scope": "Exploratory, conditional on recorded groups; no selection correction; groups mix model and scenario variation."
+  }
+}

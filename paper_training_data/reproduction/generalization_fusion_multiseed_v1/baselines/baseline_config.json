@@ -1,0 +1,9 @@
+{
+  "H0": "vendor expert actions",
+  "H1": {
+    "distance_delta": -1.0,
+    "demand_delta": 1.0
+  },
+  "test_seed_base": 1700000000,
+  "episodes_per_cell": 100
+}

@@ -1,0 +1,2 @@
+condition,seed,mean_rescue_ratio,rescue_ratio,death_ratio,alive_unrescued_ratio,discovery_ratio,mean_response_time_hours,mean_travel_distance,backlog_mean,backlog_final,duplicate_excess_rate,invalid_assignments,road_restoration_ratio
+heuristic,-1,0.4531,0.4531,0.4701,0.0768,0.8837,19.9561505,12273.9766,9.07845603,2.51,0.128091368,6.59,0.126375576

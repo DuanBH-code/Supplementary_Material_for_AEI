@@ -1,0 +1,226 @@
+{
+  "variants": {
+    "B0": {
+      "source_trial": "0000",
+      "label": "Historical flat PPO, 262144 steps",
+      "budget": 262144,
+      "schedule": "constant",
+      "select_best": false,
+      "source_sha256": "e1ab182de20e19c7470bfacc0cc0291cd2bb998671fb58e3edb364d4a586929c",
+      "source_path": "sources/variants/B0.py"
+    },
+    "B1": {
+      "source_trial": "0000",
+      "label": "Flat PPO, matched long budget and checkpoint selection",
+      "source_sha256": "ee635f8e74d9c9bbeaaf5c31a085435d6e5c7b85df5790a6486563424880a616",
+      "source_path": "sources/variants/B1.py"
+    },
+    "A0": {
+      "source_trial": "0012",
+      "label": "Entity attention, no direct attention logits",
+      "attention_off": true,
+      "source_sha256": "9345302c56d5c1270da100dbccfb2b8ede63ef282ad9d6c53c87ba226e57ca66",
+      "source_path": "sources/variants/A0.py"
+    },
+    "A1": {
+      "source_trial": "0012",
+      "label": "A0 plus direct attention logits",
+      "source_sha256": "1c63892ad881449e32cc528f8ff06d250d14ae76bc5d44e2d2b2819145ba5a98",
+      "source_path": "sources/variants/A1.py"
+    },
+    "A2": {
+      "source_trial": "0012",
+      "label": "A1 plus peer-logit suppression",
+      "add_peer": true,
+      "source_sha256": "f1c74d97fef338851eda0e1232e77d606042e016063d10b734f9952ed2c03ded",
+      "source_path": "sources/variants/A2.py"
+    },
+    "A3_original": {
+      "source_trial": "0017",
+      "label": "A2 plus historical misindexed features",
+      "source_sha256": "02e9a4a8770f42590609b4aa4801ea52fd8c114c8495a2741f339ca6ca3c7e66",
+      "source_path": "sources/variants/A3_original.py"
+    },
+    "A3_correct": {
+      "source_trial": "0017",
+      "label": "A2 plus observable correctly indexed features",
+      "correct_features": true,
+      "source_sha256": "77ddb8b226874b00b0bbc4fd493d342812054ba7c849115eb814383d01cec6b7",
+      "source_path": "sources/variants/A3_correct.py"
+    },
+    "R0": {
+      "source_trial": "0017",
+      "label": "Correct features, passivity penalty off",
+      "correct_features": true,
+      "passivity": 0,
+      "source_sha256": "09fabcb66ddb978bd42fc09a61cb484f12a31745b44a70a0913e664371258c47",
+      "source_path": "sources/variants/R0.py"
+    },
+    "R2_counter": {
+      "source_trial": "0019",
+      "label": "Correct features plus historical backlog counter",
+      "correct_features": true,
+      "source_sha256": "0efaf5aefd5af98706e9ccbbae565e9f459b0572990f42b799de28116e6ca14a",
+      "source_path": "sources/variants/R2_counter.py"
+    },
+    "R3_observed": {
+      "source_trial": "0019",
+      "label": "Correct features plus observable backlog",
+      "correct_features": true,
+      "observed_backlog": true,
+      "source_sha256": "0b5a7611d5c50a1d97252b65d4442d3ce0f16386bc376c048df88c44333a145f",
+      "source_path": "sources/variants/R3_observed.py"
+    },
+    "H1_original": {
+      "source_trial": "0025",
+      "label": "Observed backlog plus original current-state auxiliary training",
+      "correct_features": true,
+      "observed_backlog": true,
+      "freeze_zero_bias": true,
+      "auxiliary": "current",
+      "source_sha256": "ced31f102b8ccb13dbfe725f03fe547aef99307d90739e4a7affa5b84ebc2563",
+      "source_path": "sources/variants/H1_original.py"
+    },
+    "H1_isolated": {
+      "source_trial": "0025",
+      "label": "Current-state auxiliary targets, head outputs detached from PPO",
+      "correct_features": true,
+      "observed_backlog": true,
+      "freeze_zero_bias": true,
+      "auxiliary": "current_isolated",
+      "source_sha256": "a07276b24b264372f56b2cf3501bd7eb38015bf5633fcc53881c9da513c91ea3",
+      "source_path": "sources/variants/H1_isolated.py"
+    },
+    "H2_future": {
+      "source_trial": "0025",
+      "label": "Future per-building rescue/death events, head outputs detached from PPO",
+      "correct_features": true,
+      "observed_backlog": true,
+      "freeze_zero_bias": true,
+      "auxiliary": "future",
+      "source_sha256": "e78f6f1c448df8ee4e9367cec16802c75f8b4dbbfb6ed25e479d241eb3aa7220",
+      "source_path": "sources/variants/H2_future.py"
+    },
+    "D0": {
+      "source_trial": "0027",
+      "label": "Historical 0029 parent: no distance branch",
+      "auxiliary": "current",
+      "source_sha256": "df6db6184f9e72d678c2ba764dd891c39697f391a7b893fbbc39017118bf9cdd",
+      "source_path": "sources/variants/D0.py"
+    },
+    "D1": {
+      "source_trial": "0029",
+      "label": "Exact historical 0029 implementation",
+      "auxiliary": "current",
+      "source_sha256": "4e3282b8b538c2014b174ffcd4a83bf09a416288395f951f45b13c9dd397af6c",
+      "source_path": "sources/variants/D1.py"
+    },
+    "D1_fixed": {
+      "source_trial": "0029",
+      "label": "Historical small distance, explicitly fixed bias parameters",
+      "auxiliary": "current",
+      "fixed_bias": true,
+      "source_sha256": "624060bf843b61ddbda32c4bf7d154073fb39d921fdd5e2bc7be6126d3ba1362",
+      "source_path": "sources/variants/D1_fixed.py"
+    },
+    "D2": {
+      "source_trial": "0029",
+      "label": "Normalized distance once, explicit fixed scale",
+      "auxiliary": "current",
+      "fixed_bias": true,
+      "distance_divisor": 1,
+      "source_sha256": "cea94b40720b817a53099eb3c9b9363a24a91b26a31cdbe0c605b460156eb5fe",
+      "source_path": "sources/variants/D2.py"
+    },
+    "D3": {
+      "source_trial": "0029",
+      "label": "Normalized distance once, trainable distance scale",
+      "auxiliary": "current",
+      "fixed_bias": true,
+      "distance_divisor": 1,
+      "train_distance": true,
+      "source_sha256": "2bbc9cbc5442dcf73aa09237cea22e56631eb4866e5255186b9f96086992302a",
+      "source_path": "sources/variants/D3.py"
+    },
+    "O1": {
+      "source_trial": "0029",
+      "label": "Historical 0029 with all missing optimizer parameters registered",
+      "auxiliary": "current",
+      "fix_optimizer": true,
+      "source_sha256": "afd4374797726738d70c3ecf4fcd04c2670771a293ddda9e8bd29e3dcde28635",
+      "source_path": "sources/variants/O1.py"
+    }
+  },
+  "aliases": {
+    "R1": "A3_correct",
+    "R2_none": "A3_correct",
+    "H0": "R3_observed",
+    "O0": "D1"
+  },
+  "contrasts": [
+    [
+      "B1",
+      "B0"
+    ],
+    [
+      "A1",
+      "A0"
+    ],
+    [
+      "A2",
+      "A1"
+    ],
+    [
+      "A3_original",
+      "A2"
+    ],
+    [
+      "A3_correct",
+      "A3_original"
+    ],
+    [
+      "A3_correct",
+      "R0"
+    ],
+    [
+      "R2_counter",
+      "A3_correct"
+    ],
+    [
+      "R3_observed",
+      "R2_counter"
+    ],
+    [
+      "H1_original",
+      "R3_observed"
+    ],
+    [
+      "H1_isolated",
+      "H1_original"
+    ],
+    [
+      "H2_future",
+      "H1_isolated"
+    ],
+    [
+      "D1",
+      "D0"
+    ],
+    [
+      "D1_fixed",
+      "D1"
+    ],
+    [
+      "D2",
+      "D1_fixed"
+    ],
+    [
+      "D3",
+      "D2"
+    ],
+    [
+      "O1",
+      "D1"
+    ]
+  ]
+}

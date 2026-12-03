@@ -1,0 +1,26 @@
+# Python >=3.12
+
+# Core simulation and RL stack
+gymnasium>=1.2,<2
+numpy>=2,<3
+scipy>=1.11,<2
+torch>=2,<3
+stable-baselines3>=2.8,<3
+sb3-contrib>=2.8,<3
+
+# Plotting / result inspection utilities
+matplotlib>=3.8,<4
+
+# DeepAgents optimization workflow
+deepagents>=0.5.3,<0.6
+langchain>=1.2,<2
+langchain-core>=1.2,<2
+langchain-openai>=1.1.14,<2
+langchain-openrouter>=0.2.1,<0.3
+langgraph>=1.1,<2
+pydantic>=2.13,<3
+
+
+osmnx>=2.0,<3
+geopandas>=1.0,<2
+shapely>=2.0,<3
