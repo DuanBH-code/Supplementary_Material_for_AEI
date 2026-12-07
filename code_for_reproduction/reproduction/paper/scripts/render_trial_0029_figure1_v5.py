@@ -141,14 +141,21 @@ def draw_a():
     f.rect(248, 46, 62, 18, fill=WHITE, stroke="#E4DFD4", sw=0.8, rx=4)
     M(279, 59, "*o*_{*t*}", size=FS, color=MUTED)
 
-    labels = [("drone", "Drone"), ("search", "Search"), ("rescue", "Rescue"),
-              ("medical", "Medical"), ("clearance", "Clearance")]
-    slots = [(24, 186), (128, 186), (228, 186), (24, 208), (140, 208)]
-    for (kind, lab), (lx, ly) in zip(labels, slots):
+    # 3-column x 2-row strictly aligned entity legend
+    col_x = (24, 118, 224)
+    row_y = (186, 208)
+    labels = [
+        ("drone", "Drone", col_x[0], row_y[0]),
+        ("search", "Search", col_x[1], row_y[0]),
+        ("rescue", "Rescue", col_x[2], row_y[0]),
+        ("medical", "Medical", col_x[0], row_y[1]),
+        ("clearance", "Clearance", col_x[1], row_y[1]),
+    ]
+    for kind, lab, lx, ly in labels:
         f.unit_badge(lx + 7, ly, kind, r=6.4, ring=False)
         T(lx + 17, ly + 4, lab, anchor="start")
-    f.circle(262, 208, 3.0, fill=WHITE, stroke="#D55E00", sw=1.3)
-    T(272, 212, "survivor", anchor="start")
+    f.circle(col_x[2] + 7, row_y[1], 3.4, fill=WHITE, stroke="#D55E00", sw=1.4)
+    T(col_x[2] + 17, row_y[1] + 4, "Survivor", anchor="start")
 
     for i, (key, lab) in enumerate((("intact", "intact"), ("moderate", "moderate"),
                                     ("severe", "severe"), ("collapsed", "collapsed"))):
