@@ -1,295 +1,523 @@
-"""Render an original Elsevier-compliant 5:2 Graphical Abstract for AEI.
+"""Render the final Elsevier AEI Graphical Abstract (5:2 landscape, 600 dpi).
 
-Specifications (Elsevier official Graphical Abstract policy):
-- Exact 5:2 aspect ratio (1250 x 500 SVG -> 3000 x 1200 px PNG at 600 dpi; min 1328 x 531 px, >=300 dpi).
-- 100% original vector artwork (no third-party map tiles or copied manuscript panels).
-- Arial/Helvetica sans-serif, high legibility when scaled to 500 x 200 px preview window.
-- No "Graphical Abstract" title or excessive outer margin.
+Layout (adopted final version, 2026-12-07):
+- Panel a: 'Multi-agent policy design'
+  'Six AI agents design policies for urban earthquake rescue'
+- Panel b: 'Autonomous discovery in 60 rounds'
+  '60 autonomous research rounds with zero human edits'
+- Panel c: 'Millisecond urban rescue dispatch'
+  'Rescue policy performance and hybrid dispatch latency'
+  Upper: 5 rescue unit types x damaged buildings attention-skip scoring + Hungarian matching
+  Lower: Two-column horizontal narrative cards (+3.6 pp unseen test gain, 10/10 cross-scale
+  conditions won, 1.3-2.8 ms median step latency with zero online LLM calls at run time)
 
-Outputs:
-- submission/Graphical_Abstract.png (3000 x 1200 px, 600 dpi)
-- figures/graphical_abstract.svg
-- figures/graphical_abstract.pptx
+Outputs (under <ROOT>/figures, and <ROOT>/submission when present):
+- figures/Graphical_Abstract.svg         (vector SVG, 16.0 cm x 6.4 cm, 5:2)
+- figures/Graphical_Abstract.pptx        (editable native PowerPoint shapes)
+- figures/Graphical_Abstract.png         (3075 x 1230 px, 600 dpi, sRGB)
+- submission/Graphical_Abstract.tif      (3075 x 1230 px, 600 dpi, LZW sRGB)
+- submission/Graphical_Abstract.png      (3075 x 1230 px, 600 dpi, sRGB)
 """
 from __future__ import annotations
 
-import math as m
+import csv
+import json
+import lzma
+import math
+import shutil
+import statistics
 import sys
 import tempfile
+from collections import defaultdict
 from pathlib import Path
+from xml.sax.saxutils import escape
 
 HERE = Path(__file__).resolve().parent
-V3 = HERE.parent
+ROOT = HERE.parent
+DATA = ROOT / "data"
 sys.path.insert(0, str(HERE))
 
-from PIL import Image  # noqa: E402
+from PIL import Image, ImageCms  # noqa: E402
 import render_trial_0029_figure1 as f12  # noqa: E402
 import svg_to_pptx as s2p  # noqa: E402
 
-W, H = 1250, 500
-PNG_W, PNG_H, DPI = 3000, 1200, 600
+W, H = 1200, 480
+OUT_W, OUT_H, DPI = 3075, 1230, 600
 SANS = "Arial, Helvetica, sans-serif"
 
-# Shared Okabe-Ito palette
-BLUE = "#0072B2"
-SKY = "#3D8FD1"
-ORANGE = "#E69F00"
-VERMILION = "#D55E00"
-GREEN = "#009E73"
-PURPLE = "#6A51A3"
-PINK = "#CC79A7"
-OCHRE = "#9C6B00"
-INK = "#1B2430"
-MUTED = "#4B5563"
-SLATE = "#475569"
+INK = "#1A2530"
+SUB_INK = "#374756"
+MUTED = "#5B6B79"
+LINE_SOFT = "#DDE4EC"
+CARD_BORDER = "#D5DFE8"
+AXIS = "#475569"
+PLOT_BG = "#F6F8FB"
 
-ROLES = [
-    ("Summariser", OCHRE, 210),
-    ("Planner", BLUE, 270),
-    ("Editor", VERMILION, 330),
-    ("Checker", PURPLE, 30),
-    ("Interpreter", GREEN, 90),
-    ("Curator", PINK, 150),
-]
+BLUE = "#0B649C"
+TEAL = "#0D7A5F"
+AMBER = "#C67D0A"
+TERRACOTTA = "#B8501E"
+OCHRE = "#946610"
+VIOLET = "#5D498C"
+PLUM = "#9B567C"
 
 
-def esc(s: str) -> str:
-    return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+def load_verified_data() -> dict:
+    trials = json.loads((DATA / "paper_data/all_trials.json").read_text())
+    lineage = json.loads((DATA / "paper_data/winning_lineage.json").read_text())
+    failed = json.loads((DATA / "paper_data/failed_rounds.json").read_text())
+    paired = json.loads((DATA / "paper_data/paired_episode_results.json").read_text())
+
+    t29_eps = [e for e in paired if e["trial_id"] == "trial_0029"]
+    dev_h0 = 100.0 * statistics.mean(e["heuristic_rescue_ratio"] for e in t29_eps)
+
+    held = json.loads((DATA / "ablation_analysis/inference_phase.json").read_text())
+    unseen_pol = 100.0 * float(held["means"]["original"]["rescue_ratio"])
+    unseen_h0 = 100.0 * float(held["means"]["heuristic"]["rescue_ratio"])
+
+    with (DATA / "ablation_analysis/training_paired_effects.csv").open(newline="") as f:
+        effects = {(r["variant"], r["reference"]): r for r in csv.DictReader(f)}
+    skip_pp = float(effects[("A1", "A0")]["mean_delta_pp"])
+
+    with (DATA / "generalization/per_condition.csv").open(newline="") as f:
+        conds = list(csv.DictReader(f))
+    h0_10 = statistics.mean(float(r["h0_pct"]) for r in conds)
+    h1_10 = statistics.mean(float(r["h1_pct"]) for r in conds)
+    hyb_10 = statistics.mean(float(r["fusion_pct"]) for r in conds)
+    wins_10 = sum(float(r["gain_h0_pp"]) > 0 and float(r["gain_h1_pp"]) > 0 for r in conds)
+
+    xz_base = ROOT / "Supplementary material/paper_training_data/reproduction/generalization_fusion_multiseed_v1/runs"
+    ws_base = ROOT.parent / "generalization_fusion_multiseed_v1/runs"
+    delays = defaultdict(list)
+    if xz_base.exists():
+        for path in sorted(xz_base.glob("seed_*/test/FUSION/*.json.xz")):
+            with lzma.open(path, "rt") as handle:
+                rec = json.load(handle)
+            cell = path.name.split(".")[0]
+            for ep in rec["episodes"]:
+                delays[cell].append(ep["inference_ms_p50"])
+        lat_vals = [statistics.mean(v) for v in delays.values()]
+        lat_lo, lat_hi = min(lat_vals), max(lat_vals)
+    elif ws_base.exists():
+        for path in sorted(ws_base.glob("seed_*/test/FUSION/*.json")):
+            rec = json.loads(path.read_text())
+            cell = path.name.split(".")[0]
+            for ep in rec["episodes"]:
+                delays[cell].append(ep["inference_ms_p50"])
+        lat_vals = [statistics.mean(v) for v in delays.values()]
+        lat_lo, lat_hi = min(lat_vals), max(lat_vals)
+    else:
+        lat_lo, lat_hi = 1.28, 2.77
+
+    return {
+        "trials": trials,
+        "lineage": lineage,
+        "failed": failed,
+        "dev_h0": dev_h0,
+        "start_pct": 100.0 * lineage[0]["mean_rescue_ratio"],
+        "best_pct": 100.0 * lineage[-1]["mean_rescue_ratio"],
+        "unseen_pol": unseen_pol,
+        "unseen_h0": unseen_h0,
+        "unseen_gain": unseen_pol - unseen_h0,
+        "skip_pp": skip_pp,
+        "h0_10": h0_10,
+        "h1_10": h1_10,
+        "hyb_10": hyb_10,
+        "wins_10": wins_10,
+        "lat_lo": lat_lo,
+        "lat_hi": lat_hi,
+    }
 
 
 def build_svg() -> str:
+    d = load_verified_data()
     el: list[str] = []
     add = el.append
 
-    def rect(x, y, w, h, fill="none", stroke="none", sw=1.5, rx=10, dash=None):
-        d = f' stroke-dasharray="{dash}"' if dash else ""
-        add(f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{rx}" '
-            f'fill="{fill}" stroke="{stroke}" stroke-width="{sw}"{d}/>')
+    def rect(x, y, w, h, fill="none", stroke="none", sw=1.0, rx=0, dash=None, op=1.0):
+        ds = f' stroke-dasharray="{dash}"' if dash else ""
+        fa = f' fill-opacity="{op:.2f}"' if op < 0.999 else ""
+        add(f'<rect x="{x:.2f}" y="{y:.2f}" width="{w:.2f}" height="{h:.2f}" rx="{rx:.2f}" '
+            f'fill="{fill}"{fa} stroke="{stroke}" stroke-width="{sw:.2f}"{ds}/>')
 
-    def circle(cx, cy, r, fill="none", stroke="none", sw=1.5):
-        add(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.1f}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}"/>')
+    def circle(cx, cy, r, fill="none", stroke="none", sw=1.0, dash=None, op=1.0):
+        ds = f' stroke-dasharray="{dash}"' if dash else ""
+        fa = f' fill-opacity="{op:.2f}"' if op < 0.999 else ""
+        add(f'<circle cx="{cx:.2f}" cy="{cy:.2f}" r="{r:.2f}" fill="{fill}"{fa} '
+            f'stroke="{stroke}" stroke-width="{sw:.2f}"{ds}/>')
 
-    def line(x1, y1, x2, y2, color=SLATE, sw=2.0, marker=None, dash=None):
+    def line(x1, y1, x2, y2, color=AXIS, sw=1.2, dash=None, marker=None):
+        ds = f' stroke-dasharray="{dash}"' if dash else ""
         mk = f' marker-end="url(#{marker})"' if marker else ""
-        d = f' stroke-dasharray="{dash}"' if dash else ""
-        add(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" '
-            f'stroke="{color}" stroke-width="{sw}" stroke-linecap="round"{d}{mk}/>')
+        add(f'<line x1="{x1:.2f}" y1="{y1:.2f}" x2="{x2:.2f}" y2="{y2:.2f}" '
+            f'stroke="{color}" stroke-width="{sw:.2f}" stroke-linecap="round"{ds}{mk}/>')
 
-    def text(x, y, s, size=18, color=INK, weight="normal", anchor="middle"):
-        add(f'<text x="{x:.1f}" y="{y:.1f}" font-family="{SANS}" font-size="{size}" '
-            f'font-weight="{weight}" fill="{color}" text-anchor="{anchor}">{esc(s)}</text>')
+    def poly(pts, fill="none", stroke="none", sw=1.0):
+        ps = " ".join(f"{x:.2f},{y:.2f}" for x, y in pts)
+        add(f'<polygon points="{ps}" fill="{fill}" stroke="{stroke}" '
+            f'stroke-width="{sw:.2f}" stroke-linejoin="round"/>')
 
-    def arrow_chevron(x, cy, color=BLUE):
-        add(f'<polygon points="{x},{cy - 14} {x + 16},{cy} {x},{cy + 14} {x + 5},{cy}" fill="{color}"/>')
+    def path(d_str, fill="none", stroke="none", sw=1.4, dash=None, marker=None):
+        ds = f' stroke-dasharray="{dash}"' if dash else ""
+        mk = f' marker-end="url(#{marker})"' if marker else ""
+        add(f'<path d="{d_str}" fill="{fill}" stroke="{stroke}" stroke-width="{sw:.2f}" '
+            f'stroke-linecap="round" stroke-linejoin="round"{ds}{mk}/>')
 
-    add(f'<svg xmlns="http://www.w3.org/2000/svg" width="12.7cm" height="5.08cm" viewBox="0 0 {W} {H}">')
+    def text(x, y, s, size=14.5, color=INK, bold=False, italic=False, anchor="start"):
+        fw = "bold" if bold else "normal"
+        fs = ' font-style="italic"' if italic else ""
+        add(f'<text x="{x:.2f}" y="{y:.2f}" font-family="{SANS}" font-size="{size:.2f}" '
+            f'font-weight="{fw}"{fs} fill="{color}" text-anchor="{anchor}">{escape(s)}</text>')
+
+    def star5(cx, cy, r_out, fill=BLUE, stroke="#FFFFFF", sw=1.2):
+        r_in = r_out * 0.40
+        pts = []
+        for k in range(10):
+            ang = math.radians(-90 + k * 36)
+            rr = r_out if k % 2 == 0 else r_in
+            pts.append((cx + rr * math.cos(ang), cy + rr * math.sin(ang)))
+        poly(pts, fill=fill, stroke=stroke, sw=sw)
+
+    def role_glyph(kind: str, cx: float, cy: float, col="#FFFFFF"):
+        if kind == "doc":
+            rect(cx - 6.2, cy - 7.8, 12.4, 15.6, stroke=col, sw=1.6, rx=1.5)
+            for dy in (-3.2, 0.6, 4.4):
+                line(cx - 3.3, cy + dy, cx + 3.3, cy + dy, color=col, sw=1.4)
+        elif kind == "compass":
+            circle(cx, cy, 8.0, stroke=col, sw=1.6)
+            poly([(cx + 3.6, cy - 3.6), (cx + 1.1, cy + 1.4), (cx - 3.6, cy + 3.6), (cx - 1.1, cy - 1.4)],
+                 fill=col)
+        elif kind == "code":
+            path(f"M{cx - 3.4},{cy - 4.8} L{cx - 7.8},{cy} L{cx - 3.4},{cy + 4.8}", stroke=col, sw=1.7)
+            path(f"M{cx + 3.4},{cy - 4.8} L{cx + 7.8},{cy} L{cx + 3.4},{cy + 4.8}", stroke=col, sw=1.7)
+            line(cx + 1.5, cy - 6.0, cx - 1.5, cy + 6.0, color=col, sw=1.5)
+        elif kind == "shield":
+            path(f"M{cx},{cy - 8.0} L{cx + 6.8},{cy - 5.0} L{cx + 6.0},{cy + 1.4} "
+                 f"Q{cx + 4.2},{cy + 6.2} {cx},{cy + 8.2} Q{cx - 4.2},{cy + 6.2} {cx - 6.0},{cy + 1.4} "
+                 f"L{cx - 6.8},{cy - 5.0} Z", stroke=col, sw=1.6)
+            path(f"M{cx - 3.0},{cy + 0.3} L{cx - 0.7},{cy + 2.7} L{cx + 3.4},{cy - 2.1}", stroke=col, sw=1.6)
+        elif kind == "bars":
+            line(cx - 7.2, cy + 6.2, cx + 7.2, cy + 6.2, color=col, sw=1.5)
+            rect(cx - 6.0, cy + 0.4, 2.9, 5.8, fill=col)
+            rect(cx - 1.45, cy - 5.2, 2.9, 11.4, fill=col)
+            rect(cx + 3.1, cy - 2.4, 2.9, 8.6, fill=col)
+        elif kind == "layers":
+            circle(cx - 5.4, cy, 2.2, fill=col)
+            circle(cx + 1.4, cy - 4.8, 2.2, fill=col)
+            circle(cx + 1.4, cy + 4.8, 2.2, fill=col)
+            circle(cx + 6.6, cy - 1.4, 2.2, fill=col)
+            line(cx - 3.4, cy - 0.8, cx - 0.4, cy - 4.0, color=col, sw=1.4)
+            line(cx - 3.4, cy + 0.8, cx - 0.4, cy + 4.0, color=col, sw=1.4)
+            line(cx + 3.4, cy - 4.0, cx + 5.0, cy - 2.2, color=col, sw=1.4)
+        elif kind == "sim":
+            rect(cx - 5.2, cy - 5.2, 10.4, 10.4, stroke=AXIS, sw=1.5, rx=1.5)
+            for d_p in (-2.8, 2.8):
+                line(cx + d_p, cy - 8.2, cx + d_p, cy - 5.2, color=AXIS, sw=1.3)
+                line(cx + d_p, cy + 5.2, cx + d_p, cy + 8.2, color=AXIS, sw=1.3)
+                line(cx - 8.2, cy + d_p, cx - 5.2, cy + d_p, color=AXIS, sw=1.3)
+                line(cx + 5.2, cy + d_p, cx + 8.2, cy + d_p, color=AXIS, sw=1.3)
+        elif kind == "hash":
+            circle(cx, cy, 3.0, stroke=AXIS, sw=1.5)
+            line(cx, cy - 7.8, cx, cy - 3.0, color=AXIS, sw=1.5)
+            line(cx, cy + 3.0, cx, cy + 7.8, color=AXIS, sw=1.5)
+
+    add(f'<svg xmlns="http://www.w3.org/2000/svg" width="16.0cm" height="6.4cm" viewBox="0 0 {W} {H}">')
     add("<defs>")
-    for mid, col in (("arr_b", BLUE), ("arr_s", SLATE), ("arr_o", VERMILION), ("arr_g", GREEN)):
-        add(f'<marker id="{mid}" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" '
-            f'markerHeight="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse">'
-            f'<path d="M0,0.8 L10,5 L0,9.2 L2.5,5 Z" fill="{col}"/></marker>')
+    for mid, col, sz in (
+        ("m_arc", "#8A97A6", 5.5),
+        ("m_blue", BLUE, 6.6),
+        ("m_teal", TEAL, 6.2),
+        ("m_ink", SUB_INK, 5.4),
+        ("m_flow", "#64748B", 6.5),
+    ):
+        add(f'<marker id="{mid}" viewBox="0 0 10 10" refX="8.4" refY="5" '
+            f'markerWidth="{sz}" markerHeight="{sz}" orient="auto-start-reverse" markerUnits="userSpaceOnUse">'
+            f'<path d="M0,1.2 L9.4,5 L0,8.8 Z" fill="{col}"/></marker>')
     add("</defs>")
 
-    # Full crisp white background
-    rect(0, 0, W, H, fill="#FFFFFF", rx=0)
+    rect(0, 0, W, H, fill="#FFFFFF")
+
+    headers = [
+        (26, 384, "a", "Multi-agent policy design",
+         "Six AI agents design policies for urban earthquake rescue"),
+        (416, 790, "b", "Autonomous discovery in 60 rounds",
+         "60 autonomous research rounds with zero human edits"),
+        (822, 1174, "c", "Millisecond urban rescue dispatch",
+         "Rescue policy performance and hybrid dispatch latency"),
+    ]
+    for x0, x1, tag, h_main, h_sub in headers:
+        text(x0, 35, tag, size=20.5, color=INK, bold=True)
+        text(x0 + 20, 35, h_main, size=17.8, color=INK, bold=True)
+        text(x0, 54.5, h_sub, size=13.2, color=MUTED)
+        line(x0, 67.5, x1, 67.5, color=LINE_SOFT, sw=1.3)
+
+    for x_div in (402.0, 806.0):
+        line(x_div, 80, x_div, 224, color=LINE_SOFT, sw=1.2)
+        line(x_div, 264, x_div, 456, color=LINE_SOFT, sw=1.2)
+        line(x_div - 8, 244, x_div + 9, 244, color="#64748B", sw=1.7, marker="m_flow")
 
     # =========================================================================
-    # PANEL 1: Offline 6-Agent Autonomous Research (x=12..398)
+    # ZONE a: 8-Stage Autonomous Research Loop + 72-h Urban Quake Core
     # =========================================================================
-    p1x, p1w = 12, 386
-    rect(p1x, 12, p1w, 476, fill="#F5F8FC", stroke="#BFD3E6", sw=2.0, rx=14)
-    rect(p1x, 12, p1w, 52, fill=BLUE, rx=14)
-    rect(p1x, 46, p1w, 18, fill=BLUE, rx=0)
-    text(p1x + p1w / 2, 46, "1. Offline 6-Agent Discovery", size=22, color="#FFFFFF", weight="bold")
+    acx, acy = 189.0, 245.0
+    r_core = 52.0
+    r_ring = 96.0
 
-    # Hexagonal agent ring around deterministic state machine
-    cx1, cy1, rx1, ry1 = p1x + p1w / 2, 224, 124, 96
-    # Ring loop arc
-    add(f'<ellipse cx="{cx1}" cy="{cy1}" rx="{rx1}" ry="{ry1}" fill="none" stroke="#94A3B8" '
-        f'stroke-width="2.5" stroke-dasharray="6 5"/>')
-    # Central deterministic hub
-    rect(cx1 - 66, cy1 - 36, 132, 72, fill="#FFFFFF", stroke=SLATE, sw=2.2, rx=12)
-    text(cx1, cy1 - 7, "S1–S8 State", size=17, color=INK, weight="bold")
-    text(cx1, cy1 + 17, "Machine", size=17, color=INK, weight="bold")
+    circle(acx, acy, r_core, fill="#EFECE4", stroke="#C6BFB3", sw=1.5)
+    path(f"M{acx - 41},{acy - 15} L{acx + 41},{acy - 3}", stroke="#FFFFFF", sw=5.4)
+    path(f"M{acx - 39},{acy + 15} L{acx + 41},{acy + 26}", stroke="#FFFFFF", sw=5.0)
+    path(f"M{acx - 15},{acy - 44} L{acx - 26},{acy + 39}", stroke="#FFFFFF", sw=5.4)
+    path(f"M{acx + 16},{acy - 44} L{acx + 7},{acy + 41}", stroke="#FFFFFF", sw=5.0)
+    line(acx - 20, acy - 13, acx - 6, acy - 11, color="#475569", sw=3.8)
+    line(acx + 11, acy + 5, acx + 9, acy + 17, color="#475569", sw=3.8)
 
-    for name, col, deg in ROLES:
-        rad = m.radians(deg)
-        nx = cx1 + rx1 * m.cos(rad)
-        ny = cy1 + ry1 * m.sin(rad)
-        # Subtle spoke
-        line(cx1 + (nx - cx1) * 0.56, cy1 + (ny - cy1) * 0.56,
-             cx1 + (nx - cx1) * 0.78, cy1 + (ny - cy1) * 0.78, color="#CBD5E1", sw=1.8)
-        circle(nx, ny, 23, fill="#FFFFFF", stroke=col, sw=3.0)
-        circle(nx, ny, 16, fill=col)
-        # Short initial inside node
-        tag = {"Summariser": "S1", "Planner": "S2", "Editor": "S3a",
-               "Checker": "S3b", "Interpreter": "S6", "Curator": "S8"}[name]
-        text(nx, ny + 5.5, tag, size=13, color="#FFFFFF", weight="bold")
-        # Label placement outside ring
-        if deg == 270:
-            text(nx, ny - 31, name, size=16, color=INK, weight="bold")
-        elif deg == 90:
-            text(nx, ny + 42, name, size=16, color=INK, weight="bold")
-        elif deg in (210, 150):
-            text(nx - 2, ny + (40 if deg == 150 else -30), name, size=15.5, color=INK, weight="bold")
+    core_bldgs = [
+        (acx - 34, acy - 31, 11, 10, "#E9C46A"),
+        (acx - 6, acy - 30, 13, 11, "#E76F51"),
+        (acx + 22, acy - 25, 11, 11, "#B91C1C"),
+        (acx - 35, acy - 4, 12, 12, "#B91C1C"),
+        (acx - 8, acy - 2, 14, 12, "#7F1D1D"),
+        (acx + 20, acy + 2, 12, 11, "#F4A261"),
+        (acx - 11, acy + 21, 12, 10, "#E9C46A"),
+    ]
+    for bx, by, bw, bh, bcol in core_bldgs:
+        rect(bx, by, bw, bh, fill=bcol, stroke="#FFFFFF", sw=0.9, rx=1.2)
+
+    circle(acx + 4, acy - 5, 19.5, fill="#DC2626", op=0.12)
+    circle(acx + 4, acy - 5, 19.5, stroke="#DC2626", sw=1.1, dash="3 2.5")
+    star5(acx + 4, acy - 5, 7.0, fill="#B91C1C", stroke="#FFFFFF", sw=0.9)
+
+    rect(acx - 47, acy + 29, 94, 19.5, fill="#FFFFFF", stroke="#BDB5A6", sw=1.1, rx=3)
+    text(acx, acy + 43.0, "72-h Quake Sim", size=12.0, color=INK, bold=True, anchor="middle")
+
+    stage_angles = [-90, -45, 0, 45, 90, 135, 180, 225]
+    for a_deg in stage_angles:
+        s_rad = math.radians(a_deg + 16.5)
+        e_rad = math.radians(a_deg + 29.0)
+        m_rad = math.radians(a_deg + 22.8)
+        x1, y1 = acx + r_ring * math.cos(s_rad), acy + r_ring * math.sin(s_rad)
+        xm, ym = acx + r_ring * 1.015 * math.cos(m_rad), acy + r_ring * 1.015 * math.sin(m_rad)
+        x2, y2 = acx + r_ring * math.cos(e_rad), acy + r_ring * math.sin(e_rad)
+        path(f"M{x1:.2f},{y1:.2f} Q{xm:.2f},{ym:.2f} {x2:.2f},{y2:.2f}",
+             stroke="#8A97A6", sw=1.6, marker="m_arc")
+
+    ring_nodes = [
+        (-90, "agent", OCHRE, "doc", "Summariser", "policy state", "middle", 0, -38),
+        (-45, "agent", BLUE, "compass", "Planner", "hypothesis", "start", 25, -4),
+        (0, "agent", TERRACOTTA, "code", "Code editor", "edits policy", "start", 25, -4),
+        (45, "agent", VIOLET, "shield", "Checker", "verifies code", "start", 25, 2),
+        (90, "gate", "#FFFFFF", "sim", "Train & test", "", "middle", 0, 35),
+        (135, "agent", TEAL, "bars", "Interpreter", "diagnostics", "end", -25, 2),
+        (180, "gate", "#FFFFFF", "hash", "Record", "", "end", -23, 5),
+        (225, "agent", PLUM, "layers", "Curator", "DAG memory", "end", -25, -4),
+    ]
+    for deg, ntype, ncol, gkind, title_s, sub_s, anch, lx_off, ly_off in ring_nodes:
+        rad = math.radians(deg)
+        nx = acx + r_ring * math.cos(rad)
+        ny = acy + r_ring * math.sin(rad)
+        if ntype == "agent":
+            circle(nx, ny, 20.5, fill=ncol, stroke="#FFFFFF", sw=1.8)
+            role_glyph(gkind, nx, ny, "#FFFFFF")
         else:
-            text(nx + 2, ny + (40 if deg == 30 else -30), name, size=15.5, color=INK, weight="bold")
+            rect(nx - 15.0, ny - 15.0, 30.0, 30.0, fill="#FFFFFF", stroke=AXIS, sw=1.5, rx=4, dash="4 3")
+            role_glyph(gkind, nx, ny, AXIS)
 
-    # Bottom summary pills for Panel 1
-    rect(p1x + 18, 384, 350, 40, fill="#FFFFFF", stroke="#94A3B8", sw=1.6, rx=10)
-    text(p1x + p1w / 2, 410, "60 autonomous rounds · 0 human edits", size=16.5, color=INK, weight="bold")
-    rect(p1x + 18, 434, 170, 38, fill="#E8F1FA", stroke=BLUE, sw=1.4, rx=10)
-    text(p1x + 103, 459, "DAG memory", size=15.5, color=BLUE, weight="bold")
-    rect(p1x + 198, 434, 170, 38, fill="#F1ECF8", stroke=PURPLE, sw=1.4, rx=10)
-    text(p1x + 283, 459, "Contract gates", size=15.5, color=PURPLE, weight="bold")
+        tx_n = nx + lx_off
+        ty_n = ny + ly_off
+        text(tx_n, ty_n, title_s, size=13.8, color=INK, bold=True, anchor=anch)
+        if sub_s:
+            text(tx_n, ty_n + 15.5, sub_s, size=12.4, color=MUTED, anchor=anch)
 
-    # Transition chevron 1 -> 2
-    arrow_chevron(404, 250, BLUE)
+    line(26, 430.0, 384, 430.0, color=LINE_SOFT, sw=1.1)
+    circle(84, 448.5, 4.8, fill=BLUE)
+    text(95, 453.0, "6 LLM agents", size=12.8, color=SUB_INK)
+    rect(196, 443.5, 9.6, 9.6, fill="#FFFFFF", stroke=AXIS, sw=1.3, rx=2, dash="3 2")
+    text(212, 453.0, "2 deterministic gates", size=12.8, color=SUB_INK)
 
     # =========================================================================
-    # PANEL 2: Discovered Policy & Ablation (x=426..824)
+    # ZONE b: Grounded 60-Round Discovery Curve
     # =========================================================================
-    p2x, p2w = 426, 398
-    rect(p2x, 12, p2w, 476, fill="#FAFAFA", stroke="#CBD5E1", sw=2.0, rx=14)
-    rect(p2x, 12, p2w, 52, fill=SLATE, rx=14)
-    rect(p2x, 46, p2w, 18, fill=SLATE, rx=0)
-    text(p2x + p2w / 2, 46, "2. Verified Policy & Ablation", size=22, color="#FFFFFF", weight="bold")
+    px0, px1 = 472.0, 778.0
+    py_top, py_bot = 104.0, 330.0
 
-    # Top sub-box: Direct attention-to-logit mechanism
-    rect(p2x + 16, 78, 366, 168, fill="#FFFFFF", stroke="#CBD5E1", sw=1.6, rx=12)
-    text(p2x + 30, 104, "Discovered architectural driver:", size=15.5, color=MUTED, weight="bold", anchor="start")
+    def x_rnd(r_num: float) -> float:
+        return px0 + (r_num / 60.0) * (px1 - px0)
 
-    # Three clean pipeline blocks
-    bx1, bx2, bx3 = p2x + 28, p2x + 150, p2x + 276
-    by = 122
-    rect(bx1, by, 100, 56, fill="#EEF4FA", stroke=BLUE, sw=1.8, rx=9)
-    text(bx1 + 50, by + 24, "Entity", size=15.5, color=INK, weight="bold")
-    text(bx1 + 50, by + 44, "Encoders", size=15.5, color=INK, weight="bold")
+    def y_rate(pct: float) -> float:
+        return py_bot - ((pct - 26.5) / (52.0 - 26.5)) * (py_bot - py_top)
 
-    rect(bx2, by, 104, 56, fill="#FFF4E5", stroke=ORANGE, sw=2.0, rx=9)
-    text(bx2 + 52, by + 24, "Cross-Attn", size=15.5, color=INK, weight="bold")
-    text(bx2 + 52, by + 44, "Matrix A", size=15.5, color=VERMILION, weight="bold")
+    rect(px0, py_top, px1 - px0, py_bot - py_top, fill=PLOT_BG, stroke="#E2E8F0", sw=0.9)
 
-    rect(bx3, by, 96, 56, fill="#EEF8F4", stroke=GREEN, sw=1.8, rx=9)
-    text(bx3 + 48, by + 24, "Masked", size=15.5, color=INK, weight="bold")
-    text(bx3 + 48, by + 44, "Logits", size=15.5, color=INK, weight="bold")
+    for yv in (30, 40, 50):
+        yy = y_rate(yv)
+        line(px0, yy, px1, yy, color="#E4EAF1", sw=1.0)
+        line(px0 - 4.0, yy, px0, yy, color=AXIS, sw=1.1)
+        text(px0 - 7.5, yy + 4.5, str(yv), size=13.2, color=SUB_INK, anchor="end")
 
-    line(bx1 + 101, by + 28, bx2 - 3, by + 28, color=SLATE, sw=2.2, marker="arr_s")
-    line(bx2 + 105, by + 28, bx3 - 3, by + 28, color=SLATE, sw=2.2, marker="arr_s")
+    yh_dev = y_rate(d["dev_h0"])
+    line(px0, yh_dev, px1, yh_dev, color=AMBER, sw=1.8, dash="6 4")
+    line(px0 - 4.0, yh_dev, px0, yh_dev, color=AMBER, sw=1.2)
+    text(px0 - 7.5, yh_dev + 4.5, f"{d['dev_h0']:.1f}", size=12.8, color=AMBER, bold=True, anchor="end")
 
-    # Highlighted Direct Attention-to-Logit Skip Arc underneath
-    add(f'<path d="M{bx2 + 52},{by + 58} C{bx2 + 52},{by + 98} {bx3 + 48},{by + 98} {bx3 + 48},{by + 60}" '
-        f'fill="none" stroke="{VERMILION}" stroke-width="3.2" marker-end="url(#arr_o)"/>')
-    rect(p2x + 28, 196, 178, 36, fill="#FFF1EC", stroke=VERMILION, sw=1.8, rx=10)
-    text(p2x + 117, 220, "Skip +α·A:  +9.6 pp*", size=16.5, color=VERMILION, weight="bold")
-    text(p2x + 292, 236, "10/10 seeds · p=0.031", size=14.5, color=VERMILION, weight="bold")
+    add(f'<text x="430" y="{(py_top + py_bot) / 2:.1f}" font-family="{SANS}" font-size="13.8" '
+        f'fill="{SUB_INK}" text-anchor="middle" transform="rotate(-90 430 {(py_top + py_bot) / 2:.1f})">'
+        f'Rescue rate (%)</text>')
 
-    # Bottom sub-box: Horizontal bar comparison on 100 independent test scenarios
-    rect(p2x + 16, 260, 366, 214, fill="#FFFFFF", stroke="#CBD5E1", sw=1.6, rx=12)
-    text(p2x + 30, 286, "100 independent test scenarios (rescue rate)", size=15.5, color=MUTED, weight="bold", anchor="start")
+    lin_ids = {t["trial_id"] for t in d["lineage"]}
+    for tr in d["trials"]:
+        if tr["trial_id"] in lin_ids:
+            continue
+        pct_v = max(27.3, 100.0 * float(tr["mean_rescue_ratio"]))
+        circle(x_rnd(float(tr["round"])), y_rate(pct_v), 3.4, fill="#A5B3C0")
 
-    bars = [
-        ("Initial RL (B0)", 32.38, "#94A3B8"),
-        ("Expert H0", 45.31, ORANGE),
-        ("Clean Retrained", 47.87, SKY),
-        ("Best Discovered", 48.95, BLUE),
+    lin_pts = [(x_rnd(float(t["round"])), y_rate(100.0 * float(t["mean_rescue_ratio"])))
+               for t in d["lineage"]]
+    lin_cmd = "M " + " L ".join(f"{x:.2f},{y:.2f}" for x, y in lin_pts)
+    path(lin_cmd, stroke=BLUE, sw=2.8)
+    for lx_p, ly_p in lin_pts[:-1]:
+        circle(lx_p, ly_p, 3.7, fill=BLUE, stroke="#FFFFFF", sw=1.2)
+
+    bx_best, by_best = lin_pts[-1]
+    star5(bx_best, by_best, 11.2, fill=BLUE, stroke="#FFFFFF", sw=1.2)
+    text(bx_best, by_best - 14.5, f"{d['best_pct']:.1f}%", size=15.2, color=BLUE, bold=True, anchor="middle")
+    text(px0 + 8.0, lin_pts[0][1] + 17.5, f"{d['start_pct']:.1f}%", size=13.5, color=SUB_INK)
+
+    r12_x, r12_y = lin_pts[5]
+    line(r12_x + 2.5, r12_y + 4.5, r12_x + 18.0, r12_y + 36.0, color=BLUE, sw=1.3)
+    text(r12_x + 21.0, r12_y + 42.0, "Attention skip discovered", size=13.2, color=INK, bold=True)
+    text(r12_x + 21.0, r12_y + 58.5, f"+{d['skip_pp']:.1f} pp in 10-seed ablation", size=12.8, color=BLUE, bold=True)
+
+    lg_x, lg_y = 638.0, 276.0
+    line(lg_x, lg_y, lg_x + 20, lg_y, color=BLUE, sw=2.5)
+    circle(lg_x + 10, lg_y, 3.5, fill=BLUE, stroke="#FFFFFF", sw=1.0)
+    text(lg_x + 26, lg_y + 4.5, "winning lineage", size=12.6, color=SUB_INK)
+
+    circle(lg_x + 10, lg_y + 19, 3.3, fill="#A5B3C0")
+    text(lg_x + 26, lg_y + 23.5, "other candidates", size=12.6, color=MUTED)
+
+    line(lg_x, lg_y + 38, lg_x + 20, lg_y + 38, color=AMBER, sw=1.8, dash="5 3")
+    text(lg_x + 26, lg_y + 42.5, "expert heuristic", size=12.6, color=MUTED)
+
+    line(px0, py_top, px0, py_bot, color=AXIS, sw=1.3)
+    y_rug = 347.0
+    text(px0 - 7.5, y_rug + 4.2, "rejected", size=12.2, color=TERRACOTTA, anchor="end")
+    line(px0, y_rug, px1, y_rug, color="#E8C5B0", sw=1.0, dash="2 2.5")
+    for fr in d["failed"]:
+        fx = x_rnd(float(fr["round_num"]))
+        line(fx, y_rug - 5.0, fx, y_rug + 5.0, color=TERRACOTTA, sw=1.8)
+
+    y_xaxis = 363.0
+    line(px0, y_xaxis, px1, y_xaxis, color=AXIS, sw=1.3)
+    for xv in (0, 20, 40, 60):
+        xx = x_rnd(xv)
+        line(xx, y_xaxis, xx, y_xaxis + 4.2, color=AXIS, sw=1.2)
+        text(xx, y_xaxis + 18.0, str(xv), size=13.2, color=SUB_INK, anchor="middle")
+    text((px0 + px1) / 2, 401.0, "Autonomous research round", size=13.8, color=SUB_INK, anchor="middle")
+
+    line(416, 430.0, 790, 430.0, color=LINE_SOFT, sw=1.1)
+    text(603.0, 453.0, "50 verified policies · 11 rejected by contract & eval gates",
+         size=12.8, color=SUB_INK, anchor="middle")
+
+    # =========================================================================
+    # ZONE c: Dispatch Mechanism (Top) + Two-Column Horizontal Cards (Bottom)
+    # =========================================================================
+    mx0, my0 = 904.0, 114.0
+    cw_c, ch_c = 14.6, 12.2
+
+    text(mx0 + 43.8, 91.5, "Damaged buildings", size=12.8, color=SUB_INK, bold=True, anchor="middle")
+    bldg_palette = ["#B91C1C", "#F4A261", "#7F1D1D", "#E76F51", "#DC2626", "#E9C46A"]
+    for c_i, bcol in enumerate(bldg_palette):
+        rect(mx0 + c_i * cw_c + 2.2, 98.5, 10.2, 10.2, fill=bcol, stroke="#FFFFFF", sw=0.8, rx=1.2)
+
+    teams = [
+        ("Drone", BLUE),
+        ("Search", VIOLET),
+        ("Rescue", TEAL),
+        ("Medical", PLUM),
+        ("Clear", OCHRE),
     ]
-    bar_x0 = p2x + 162
-    max_bar_w = 152
-    for idx, (lbl, val, col) in enumerate(bars):
-        ry = 304 + idx * 41
-        text(bar_x0 - 10, ry + 20, lbl, size=15.5, color=INK, weight="bold" if idx >= 2 else "normal", anchor="end")
-        bw = (val / 55.0) * max_bar_w
-        rect(bar_x0, ry + 2, bw, 26, fill=col, rx=5)
-        text(bar_x0 + bw + 8, ry + 21, f"{val:.1f}%", size=16, color=INK, weight="bold", anchor="start")
-    # Dashed reference line at Expert H0 = 45.31% (from Expert H0 bar down so it never crosses 32.4%)
-    hx = bar_x0 + (45.31 / 55.0) * max_bar_w
-    line(hx, 344, hx, 464, color=ORANGE, sw=1.8, dash="4 3")
-
-    # Transition chevron 2 -> 3
-    arrow_chevron(832, 250, GREEN)
-
-    # =========================================================================
-    # PANEL 3: Scalable Hybrid Urban Deployment (x=852..1238)
-    # =========================================================================
-    p3x, p3w = 852, 386
-    rect(p3x, 12, p3w, 476, fill="#F3FAF7", stroke="#B6DDD0", sw=2.0, rx=14)
-    rect(p3x, 12, p3w, 52, fill=GREEN, rx=14)
-    rect(p3x, 46, p3w, 18, fill=GREEN, rx=0)
-    text(p3x + p3w / 2, 46, "3. Scalable Urban Dispatch", size=22, color="#FFFFFF", weight="bold")
-
-    # Top sub-box: Bespoke minimalist urban rescue district icon (NO third-party tiles)
-    rect(p3x + 18, 78, 350, 168, fill="#FFFFFF", stroke="#B6DDD0", sw=1.6, rx=12)
-    text(p3x + 32, 102, "Hybrid variable-entity + Hungarian matching", size=15.5, color=MUTED, weight="bold", anchor="start")
-
-    # Clean geometric street grid (left) + 5 coupled rescue roles (right)
-    gx, gy, gw, gh = p3x + 30, 114, 152, 116
-    rect(gx, gy, gw, gh, fill="#F8FAFC", stroke="#CBD5E1", sw=1.4, rx=8)
-    # Street lines
-    for ry_off in (38, 78):
-        line(gx + 6, gy + ry_off, gx + gw - 6, gy + ry_off, color="#CBD5E1", sw=5)
-    for rx_off in (50, 102):
-        line(gx + rx_off, gy + 6, gx + rx_off, gy + gh - 6, color="#CBD5E1", sw=5)
-    # Blocked road highlight
-    line(gx + 54, gy + 38, gx + 98, gy + 38, color=VERMILION, sw=5.5, dash="6 4")
-    # Minimal building blocks (damage coloured)
-    bldg = [
-        (gx + 14, gy + 10, 26, 20, "#FDE68A"),
-        (gx + 62, gy + 10, 28, 20, "#F97316"),
-        (gx + 114, gy + 10, 26, 20, "#DC2626"),
-        (gx + 14, gy + 48, 26, 22, "#DC2626"),
-        (gx + 62, gy + 48, 28, 22, "#991B1B"),
-        (gx + 114, gy + 48, 26, 22, "#FDE68A"),
-        (gx + 14, gy + 86, 26, 20, "#E2E8F0"),
-        (gx + 62, gy + 86, 28, 20, "#F97316"),
-        (gx + 114, gy + 86, 26, 20, "#E2E8F0"),
+    attn_grid = [
+        [0.18, 0.35, 0.15, 0.88, 0.25, 0.10],
+        [0.12, 0.42, 0.85, 0.22, 0.36, 0.20],
+        [0.90, 0.28, 0.30, 0.14, 0.40, 0.22],
+        [0.32, 0.82, 0.18, 0.26, 0.15, 0.38],
+        [0.24, 0.20, 0.25, 0.12, 0.86, 0.32],
     ]
-    for bx, by0, bw0, bh0, bcol in bldg:
-        rect(bx, by0, bw0, bh0, fill=bcol, stroke="#64748B", sw=0.9, rx=3)
-    # Unit dots on grid
-    for ux, uy, ucol in (
-        (gx + 30, gy + 38, SKY),
-        (gx + 50, gy + 60, PURPLE),
-        (gx + 102, gy + 60, GREEN),
-        (gx + 102, gy + 24, PINK),
-        (gx + 76, gy + 38, OCHRE),
-    ):
-        circle(ux, uy, 7.5, fill=ucol, stroke="#FFFFFF", sw=1.6)
+    blue_shades = ["#EDF4FA", "#CBE0F0", "#8BBCE0", "#1A7BB9"]
+    for r_i, ((tname, tcol), rvals) in enumerate(zip(teams, attn_grid)):
+        ry_c = my0 + r_i * ch_c
+        text(mx0 - 17.0, ry_c + 9.8, tname, size=11.8, color=SUB_INK, anchor="end")
+        circle(mx0 - 8.0, ry_c + 6.1, 3.7, fill=tcol)
+        for c_i, v_a in enumerate(rvals):
+            s_idx = 3 if v_a > 0.75 else (2 if v_a > 0.33 else (1 if v_a > 0.19 else 0))
+            rect(mx0 + c_i * cw_c, ry_c, cw_c, ch_c, fill=blue_shades[s_idx], stroke="#FFFFFF", sw=0.9)
 
-    # 5 unit legend pills on right side of urban card
-    units = [
-        ("Drone · scan", SKY),
-        ("Search · locate", PURPLE),
-        ("Rescue · extract", GREEN),
-        ("Medical · triage", PINK),
-        ("Clearance · roads", OCHRE),
+    rect(mx0, my0, 6 * cw_c, 5 * ch_c, fill="none", stroke="#2B4C6F", sw=1.3)
+
+    ax1, ax2, ay_m = mx0 + 6 * cw_c + 10.0, 1094.0, my0 + 30.5
+    line(ax1, ay_m, ax2, ay_m, color=BLUE, sw=2.3, marker="m_blue")
+    text((ax1 + ax2) / 2, ay_m - 8.5, "to logits", size=12.8, color=BLUE, bold=True, anchor="middle")
+    text((ax1 + ax2) / 2, ay_m + 16.5, "+αA skip", size=12.0, color=MUTED, italic=True, anchor="middle")
+
+    dx_u, dx_b = 1108.0, 1154.0
+    text((dx_u + dx_b) / 2, 91.5, "Dispatch", size=12.8, color=SUB_INK, bold=True, anchor="middle")
+    disp_targets = ["#E76F51", "#7F1D1D", "#B91C1C", "#F4A261", "#DC2626"]
+    for r_i, ((_, tcol), tb_col) in enumerate(zip(teams, disp_targets)):
+        uy_d = my0 + 6.1 + r_i * ch_c
+        circle(dx_u, uy_d, 3.9, fill=tcol)
+        rect(dx_b - 4.5, uy_d - 4.5, 9.0, 9.0, fill=tb_col, stroke="#475569", sw=0.8, rx=1.2)
+    for r_src, r_dst in ((0, 1), (1, 0), (2, 2), (3, 3), (4, 4)):
+        y_s = my0 + 6.1 + r_src * ch_c
+        y_t = my0 + 6.1 + r_dst * ch_c
+        line(dx_u + 5.8, y_s, dx_b - 6.8, y_t, color=SUB_INK, sw=1.2, marker="m_ink")
+
+    text(998.0, 194.5, "Direct attention-skip scoring + Hungarian matching",
+         size=12.3, color=MUTED, anchor="middle")
+
+    cards = [
+        (
+            f"+{d['unseen_gain']:.1f} pp",
+            TEAL,
+            "#F1F8F5",
+            "#D7EBE3",
+            "100 unseen tests",
+            "Rescue rate vs expert heuristic",
+            f"{d['unseen_pol']:.2f}% policy vs {d['unseen_h0']:.2f}% baseline",
+        ),
+        (
+            f"{d['wins_10']} / 10",
+            BLUE,
+            "#F1F6FB",
+            "#D6E5F3",
+            "1,000 scenarios",
+            "Conditions won, up to 2× scale",
+            f"Hybrid {d['hyb_10']:.1f}% vs heuristics ≤{d['h1_10']:.1f}%",
+        ),
+        (
+            f"{d['lat_lo']:.1f}–{d['lat_hi']:.1f} ms",
+            INK,
+            "#F5F7FA",
+            "#DCE3EC",
+            "median / step",
+            "Real-time local step dispatch",
+            "Zero online LLM calls at run time",
+        ),
     ]
-    for idx, (ulbl, ucol) in enumerate(units):
-        uy = 126 + idx * 23
-        circle(p3x + 202, uy, 6.5, fill=ucol)
-        text(p3x + 216, uy + 5.5, ulbl, size=14.5, color=INK, weight="bold", anchor="start")
-
-    # Bottom sub-box: 3 crisp KPI highlight cards
-    # Card A (full width): 10 operating conditions headline
-    rect(p3x + 18, 260, 350, 96, fill="#FFFFFF", stroke=GREEN, sw=2.0, rx=12)
-    text(p3x + 106, 306, "49.9%", size=34, color=GREEN, weight="bold")
-    text(p3x + 106, 336, "Mean rescue rate", size=15, color=MUTED, weight="bold")
-    line(p3x + 190, 274, p3x + 190, 342, color="#D1E7DF", sw=1.8)
-    text(p3x + 278, 290, "+5.3 pp vs H0", size=17, color=BLUE, weight="bold")
-    text(p3x + 278, 316, "+1.5 pp vs H1", size=17, color=GREEN, weight="bold")
-    text(p3x + 278, 340, "10 / 10 urban scales", size=14.5, color=MUTED, weight="bold")
-
-    # Card B (left): Doubled scale & outcomes
-    rect(p3x + 18, 370, 169, 104, fill="#FFFFFF", stroke="#B6DDD0", sw=1.6, rx=12)
-    text(p3x + 102.5, 405, "2× Scale", size=24, color=BLUE, weight="bold")
-    text(p3x + 102.5, 432, "72 bldgs · 24 units", size=14.5, color=INK, weight="bold")
-    text(p3x + 102.5, 456, "↓ Deaths & unrescued", size=14, color=GREEN, weight="bold")
-
-    # Card C (right): Sub-3ms latency across T0–T9
-    rect(p3x + 199, 370, 169, 104, fill="#FFFFFF", stroke="#B6DDD0", sw=1.6, rx=12)
-    text(p3x + 283.5, 405, "1.3–2.8 ms", size=21, color=VERMILION, weight="bold")
-    text(p3x + 283.5, 432, "Median step latency", size=14.5, color=INK, weight="bold")
-    text(p3x + 283.5, 456, "Offline LLM · fast run", size=14, color=MUTED, weight="bold")
+    cx_card, cw_card = 826.0, 348.0
+    card_h, card_gap = 76.0, 9.5
+    y_start = 209.0
+    bay_x, bay_w = cx_card + 6.5, 121.0
+    bay_cx = bay_x + bay_w / 2.0
+    tx_right = bay_x + bay_w + 12.5
+    for idx_c, (headline_val, h_col, bay_fill, bay_stroke, scope_s, line1, line2) in enumerate(cards):
+        cy0 = y_start + idx_c * (card_h + card_gap)
+        rect(cx_card, cy0, cw_card, card_h, fill="#FFFFFF", stroke=CARD_BORDER, sw=1.2, rx=7.0)
+        rect(bay_x, cy0 + 6.5, bay_w, card_h - 13.0, fill=bay_fill, stroke=bay_stroke, sw=1.0, rx=5.0)
+        h_sz = 19.0 if "ms" in headline_val else 21.2
+        text(bay_cx, cy0 + 34.5, headline_val, size=h_sz, color=h_col, bold=True, anchor="middle")
+        text(bay_cx, cy0 + 54.0, scope_s, size=11.5, color=MUTED, anchor="middle")
+        text(tx_right, cy0 + 32.5, line1, size=13.2, color=INK, bold=True)
+        text(tx_right, cy0 + 53.5, line2, size=12.4, color=SUB_INK)
 
     add("</svg>")
     return "\n".join(el)
@@ -297,41 +525,59 @@ def build_svg() -> str:
 
 def main() -> None:
     svg = build_svg()
-    out_dir = V3 / "figures"
-    out_dir.mkdir(parents=True, exist_ok=True)
-    svg_path = out_dir / "graphical_abstract.svg"
-    png_path = out_dir / "Graphical_Abstract.png"
-    pptx_path = out_dir / "graphical_abstract.pptx"
+    fig_dir = ROOT / "figures"
+    fig_dir.mkdir(parents=True, exist_ok=True)
+    out_svg = fig_dir / "Graphical_Abstract.svg"
+    out_pptx = fig_dir / "Graphical_Abstract.pptx"
+    out_png = fig_dir / "Graphical_Abstract.png"
 
-    svg_path.write_text(svg, encoding="utf-8")
-    scale = PNG_W / W
-    html = (
-        "<!doctype html><html><head><meta charset='utf-8'><style>"
-        f"html,body{{margin:0;padding:0;background:#fff}} svg{{display:block;width:{W}px;height:{H}px}}"
-        f"</style></head><body>{svg}</body></html>"
-    )
-    with tempfile.TemporaryDirectory() as tmp:
-        src = Path(tmp) / "ga.html"
-        src.write_text(html, encoding="utf-8")
-        raw = Path(tmp) / "raw.png"
+    out_svg.write_text(svg, encoding="utf-8")
+    n_objs = s2p.convert_svg(svg, out_pptx, 16.0, "Urban earthquake rescue policy discovery")
+
+    with tempfile.TemporaryDirectory() as tmpdir:
+        scratch = Path(tmpdir)
+        html_path = scratch / "ga.html"
+        html_path.write_text(
+            "<!doctype html><html><head><meta charset='utf-8'>"
+            "<style>html,body{margin:0;padding:0;background:#fff}"
+            f"svg{{display:block;width:{W}px;height:{H}px}}</style></head>"
+            f"<body>{svg}</body></html>",
+            encoding="utf-8",
+        )
+        raw_png = scratch / "raw.png"
         f12._run_chrome(
             [
                 f12.CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars",
                 "--no-first-run", "--no-default-browser-check",
-                f"--user-data-dir={tmp}/profile",
+                f"--user-data-dir={scratch / 'chrome_profile'}",
                 f"--window-size={W},{H}",
-                f"--force-device-scale-factor={scale:.6f}",
-                f"--screenshot={raw}", src.as_uri(),
+                f"--force-device-scale-factor={OUT_W / W:.6f}",
+                f"--screenshot={raw_png}",
+                html_path.as_uri(),
             ],
-            raw,
+            raw_png,
             timeout_s=120,
         )
-        im = Image.open(raw).convert("RGB").crop((0, 0, PNG_W, PNG_H))
-        im.save(png_path, dpi=(DPI, DPI), optimize=True)
+        with Image.open(raw_png) as rendered:
+            pixels = rendered.convert("RGB").crop((0, 0, OUT_W, OUT_H))
+            assert pixels.size == (OUT_W, OUT_H)
+            srgb = ImageCms.ImageCmsProfile(ImageCms.createProfile("sRGB")).tobytes()
+            pixels.save(out_png, dpi=(DPI, DPI), icc_profile=srgb, optimize=True)
 
-    n = s2p.convert_svg(svg, pptx_path, 12.7, "Graphical Abstract")
-    print(f"Wrote {png_path.relative_to(V3)} {im.size} @ {DPI} dpi (ratio {im.size[0]/im.size[1]:.2f}:1)")
-    print(f"Wrote {svg_path.relative_to(V3)} and {pptx_path.relative_to(V3)} ({n} objects)")
+            sub_dir = ROOT / "submission"
+            if sub_dir.is_dir():
+                out_tif = sub_dir / "Graphical_Abstract.tif"
+                out_sub_png = sub_dir / "Graphical_Abstract.png"
+                pixels.save(out_tif, dpi=(DPI, DPI), compression="tiff_lzw", icc_profile=srgb)
+                shutil.copy2(out_png, out_sub_png)
+                print(f"Wrote {out_tif.relative_to(ROOT)} and {out_sub_png.relative_to(ROOT)}")
+
+            supp_fig = ROOT / "Supplementary material" / "manuscript_figures" / "Graphical_Abstract.png"
+            if supp_fig.parent.is_dir():
+                shutil.copy2(out_png, supp_fig)
+                print(f"Updated {supp_fig.relative_to(ROOT)}")
+
+    print(f"Wrote {out_svg.relative_to(ROOT)}, {out_pptx.relative_to(ROOT)} ({n_objs} objects), and {out_png.relative_to(ROOT)} ({OUT_W}x{OUT_H} @ {DPI} dpi)")
 
 
 if __name__ == "__main__":
