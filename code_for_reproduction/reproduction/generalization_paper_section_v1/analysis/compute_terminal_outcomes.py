@@ -121,6 +121,15 @@ def main() -> None:
     csv_path = OUT_DIR / "terminal_outcomes_table8.csv"
     json_path.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
 
+    def fmt_pct(ratio_val: float) -> str:
+        from decimal import Decimal, ROUND_HALF_EVEN
+        return str(Decimal(f"{ratio_val * 100.0:.10f}").quantize(Decimal("0.001"), rounding=ROUND_HALF_EVEN))
+
+    def fmt_pp(pp_val: float) -> str:
+        from decimal import Decimal, ROUND_HALF_EVEN
+        q = Decimal(f"{pp_val:.10f}").quantize(Decimal("0.001"), rounding=ROUND_HALF_EVEN)
+        return f"+{q}" if q >= 0 else str(q)
+
     with csv_path.open("w", newline="", encoding="utf-8") as handle:
         writer = csv.writer(handle)
         writer.writerow([
@@ -131,27 +140,27 @@ def main() -> None:
         for c in cond_rows:
             writer.writerow([
                 c["manuscript_condition"],
-                f"{c['hybrid']['rescue_ratio'] * 100:.3f}",
-                f"{c['calibrated_heuristic_H1']['rescue_ratio'] * 100:.3f}",
-                f"{c['hybrid_minus_H1_pp']['rescue_ratio']:+.3f}",
-                f"{c['hybrid']['death_ratio'] * 100:.3f}",
-                f"{c['calibrated_heuristic_H1']['death_ratio'] * 100:.3f}",
-                f"{c['hybrid_minus_H1_pp']['death_ratio']:+.3f}",
-                f"{c['hybrid']['alive_unrescued_ratio'] * 100:.3f}",
-                f"{c['calibrated_heuristic_H1']['alive_unrescued_ratio'] * 100:.3f}",
-                f"{c['hybrid_minus_H1_pp']['alive_unrescued_ratio']:+.3f}",
+                fmt_pct(c["hybrid"]["rescue_ratio"]),
+                fmt_pct(c["calibrated_heuristic_H1"]["rescue_ratio"]),
+                fmt_pp(c["hybrid_minus_H1_pp"]["rescue_ratio"]),
+                fmt_pct(c["hybrid"]["death_ratio"]),
+                fmt_pct(c["calibrated_heuristic_H1"]["death_ratio"]),
+                fmt_pp(c["hybrid_minus_H1_pp"]["death_ratio"]),
+                fmt_pct(c["hybrid"]["alive_unrescued_ratio"]),
+                fmt_pct(c["calibrated_heuristic_H1"]["alive_unrescued_ratio"]),
+                fmt_pp(c["hybrid_minus_H1_pp"]["alive_unrescued_ratio"]),
             ])
         writer.writerow([
             "All conditions",
-            f"{overall['hybrid']['rescue_ratio'] * 100:.3f}",
-            f"{overall['calibrated_heuristic_H1']['rescue_ratio'] * 100:.3f}",
-            f"{overall['hybrid_minus_H1_pp']['rescue_ratio']:+.3f}",
-            f"{overall['hybrid']['death_ratio'] * 100:.3f}",
-            f"{overall['calibrated_heuristic_H1']['death_ratio'] * 100:.3f}",
-            f"{overall['hybrid_minus_H1_pp']['death_ratio']:+.3f}",
-            f"{overall['hybrid']['alive_unrescued_ratio'] * 100:.3f}",
-            f"{overall['calibrated_heuristic_H1']['alive_unrescued_ratio'] * 100:.3f}",
-            f"{overall['hybrid_minus_H1_pp']['alive_unrescued_ratio']:+.3f}",
+            fmt_pct(overall["hybrid"]["rescue_ratio"]),
+            fmt_pct(overall["calibrated_heuristic_H1"]["rescue_ratio"]),
+            fmt_pp(overall["hybrid_minus_H1_pp"]["rescue_ratio"]),
+            fmt_pct(overall["hybrid"]["death_ratio"]),
+            fmt_pct(overall["calibrated_heuristic_H1"]["death_ratio"]),
+            fmt_pp(overall["hybrid_minus_H1_pp"]["death_ratio"]),
+            fmt_pct(overall["hybrid"]["alive_unrescued_ratio"]),
+            fmt_pct(overall["calibrated_heuristic_H1"]["alive_unrescued_ratio"]),
+            fmt_pp(overall["hybrid_minus_H1_pp"]["alive_unrescued_ratio"]),
         ])
 
     print(f"Wrote {json_path.relative_to(ROOT.parent)}")

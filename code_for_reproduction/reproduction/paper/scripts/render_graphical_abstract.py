@@ -367,8 +367,14 @@ def build_svg() -> str:
     for tr in d["trials"]:
         if tr["trial_id"] in lin_ids:
             continue
-        pct_v = max(27.3, 100.0 * float(tr["mean_rescue_ratio"]))
-        circle(x_rnd(float(tr["round"])), y_rate(pct_v), 3.4, fill="#A5B3C0")
+        raw_pct = 100.0 * float(tr["mean_rescue_ratio"])
+        cx_tr = x_rnd(float(tr["round"]))
+        if raw_pct < 26.5:
+            cy_off = py_bot - 4.4
+            poly([(cx_tr - 3.9, cy_off - 3.2), (cx_tr + 3.9, cy_off - 3.2), (cx_tr, cy_off + 3.5)],
+                 fill="#8C9BA8")
+        else:
+            circle(cx_tr, y_rate(raw_pct), 3.4, fill="#A5B3C0")
 
     lin_pts = [(x_rnd(float(t["round"])), y_rate(100.0 * float(t["mean_rescue_ratio"])))
                for t in d["lineage"]]

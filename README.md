@@ -11,10 +11,10 @@ Official code, verified experimental data, and manuscript figure reproduction re
 > Chen Wang<sup>1,2</sup>, Bo-Chi Duan<sup>1,2</sup>, Li-Jia Xu<sup>1,2</sup>, Tak-Ming Chan<sup>3</sup>, Ahmed Elghazouli<sup>4,5</sup>, Jia-Jun Jiang<sup>1,2</sup>, Han-Bo Zhang<sup>1,2</sup>, An-Xin Guo<sup>1,2,*</sup>, Hui Li<sup>1,2,*</sup>
 >
 > <sup>1</sup> Key Laboratory of Intelligent Monitoring and Early Warning for Transportation Infrastructure, Ministry of Industry and Information Technology, Harbin Institute of Technology, Harbin 150090, China
-> <sup>2</sup> School of Civil Engineering, Harbin Institute of Technology, Harbin, China
-> <sup>3</sup> Department of Civil Engineering, The University of Hong Kong, Hong Kong
-> <sup>4</sup> Department of Civil and Environmental Engineering, Imperial College London, UK
-> <sup>5</sup> Department of Civil and Environmental Engineering, The Hong Kong Polytechnic University, Hong Kong
+> <sup>2</sup> School of Civil Engineering, Harbin Institute of Technology, Harbin 150090, China
+> <sup>3</sup> Department of Civil Engineering, The University of Hong Kong, Hong Kong, China
+> <sup>4</sup> Department of Civil and Environmental Engineering, Imperial College London, London, UK
+> <sup>5</sup> Department of Civil and Environmental Engineering, The Hong Kong Polytechnic University, Hong Kong, China
 > <sup>*</sup> Corresponding authors: `guoanxin@hit.edu.cn` (A.-X. Guo), `lihui@hit.edu.cn` (H. Li)
 
 ---
